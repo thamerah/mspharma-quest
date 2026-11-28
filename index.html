@@ -1,0 +1,2157 @@
+<title>MS Pharma Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: amber/teal shell wraps dense pharmacology content; 8-pillar color system from source material lives inside the cards. */
+:root {
+  --paper: #f5f1e8;
+  --paper-2: #ebe4d2;
+  --card: #fffdf6;
+  --ink: #1a1f26;
+  --ink-2: #2d3540;
+  --muted: #6b6558;
+  --rule: #d9d1bc;
+  --accent: #b9833b;
+  --accent-2: #0e5854;
+  --accent-3: #c2410c;
+
+  --p-class: #7c3aed;
+  --p-moa: #2563eb;
+  --p-ae: #ea580c;
+  --p-diff: #059669;
+  --p-ci: #dc2626;
+  --p-spec: #d97706;
+  --p-dis: #0891b2;
+  --p-ind: #a16207;
+  --p-ms: #b9833b;
+
+  --good: #15803d;
+  --warn: #c2410c;
+  --bad: #b91c1c;
+
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+
+  --f-ar: 'Tajawal', 'Segoe UI', system-ui, sans-serif;
+  --f-en: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1619;
+    --paper-2: #151c20;
+    --card: #1a2327;
+    --ink: #ecead8;
+    --ink-2: #c7c2a8;
+    --muted: #8b8572;
+    --rule: #2a3339;
+    --accent: #e3b36b;
+    --accent-2: #4ebab3;
+    --accent-3: #fb923c;
+    --p-class: #a78bfa;
+    --p-moa: #60a5fa;
+    --p-ae: #fb923c;
+    --p-diff: #34d399;
+    --p-ci: #f87171;
+    --p-spec: #fbbf24;
+    --p-dis: #22d3ee;
+    --p-ind: #fcd34d;
+    --p-ms: #e3b36b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1619;
+  --paper-2: #151c20;
+  --card: #1a2327;
+  --ink: #ecead8;
+  --ink-2: #c7c2a8;
+  --muted: #8b8572;
+  --rule: #2a3339;
+  --accent: #e3b36b;
+  --accent-2: #4ebab3;
+  --accent-3: #fb923c;
+  --p-class: #a78bfa;
+  --p-moa: #60a5fa;
+  --p-ae: #fb923c;
+  --p-diff: #34d399;
+  --p-ci: #f87171;
+  --p-spec: #fbbf24;
+  --p-dis: #22d3ee;
+  --p-ind: #fcd34d;
+  --p-ms: #e3b36b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--f-ar);
+  line-height: 1.55;
+  min-height: 100%;
+  margin: 0;
+}
+html[dir="ltr"] body { font-family: var(--f-en); }
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+
+/* Top bar */
+.bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--paper);
+}
+.bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  flex-wrap: wrap;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-en);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  user-select: none;
+  color: var(--ink);
+  text-decoration: none;
+}
+.logo-mark {
+  width: 28px; height: 28px;
+  background: var(--accent-2);
+  color: #fff;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: 13px;
+}
+.bar-stats {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-inline-start: auto;
+  flex-wrap: wrap;
+}
+.chip {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--ink);
+  min-width: 0;
+}
+.chip b { color: var(--accent); font-weight: 700; }
+.chip.streak b { color: var(--accent-3); }
+.chip.btn { cursor: pointer; transition: transform .1s; }
+.chip.btn:hover { transform: translateY(-1px); }
+.chip.btn:active { transform: translateY(0); }
+
+.xp-outer {
+  flex: 1 1 140px;
+  min-width: 100px;
+  max-width: 200px;
+  height: 8px;
+  background: var(--paper-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+}
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  width: 0%;
+  transition: width .5s cubic-bezier(.2,.9,.3,1.1);
+}
+
+/* Views */
+.view { padding-block: 24px 80px; }
+.view.hidden { display: none; }
+
+h1, h2, h3 { font-family: var(--f-en); font-weight: 700; margin: 0; text-wrap: balance; }
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { font-family: var(--f-ar); }
+
+/* Hero */
+.hero { padding: 28px 0 20px; }
+.eyebrow {
+  font-family: var(--f-en);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.hero h1 {
+  font-size: clamp(28px, 6vw, 42px);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.hero p.lead {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 60ch;
+  margin: 0;
+}
+
+/* Home stats strip */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 20px 0 28px;
+}
+@media (max-width: 560px) { .stats-strip { grid-template-columns: repeat(2, 1fr); } }
+.stat {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 12px 14px;
+}
+.stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-family: var(--f-en); }
+.stat .v { font-size: 22px; font-weight: 700; font-family: var(--f-en); margin-top: 2px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* Mode grid */
+.section-h {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 24px 0 12px;
+  gap: 10px;
+}
+.section-h h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.section-h .sub { color: var(--muted); font-size: 13px; }
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+@media (max-width: 780px) { .modes { grid-template-columns: repeat(2, 1fr); } }
+.mode {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 16px 14px;
+  text-align: start;
+  cursor: pointer;
+  transition: transform .12s, border-color .12s, box-shadow .12s;
+  font: inherit;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 108px;
+  position: relative;
+}
+.mode:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px -8px rgba(185, 131, 59, .35);
+}
+.mode .ico { font-size: 22px; line-height: 1; }
+.mode .ttl { font-weight: 700; font-size: 14px; }
+.mode .dsc { color: var(--muted); font-size: 12px; line-height: 1.4; }
+
+/* Chapter list */
+.chaps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+@media (max-width: 640px) { .chaps { grid-template-columns: 1fr; } }
+.chap {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 14px;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  transition: border-color .12s;
+}
+.chap:hover { border-color: var(--accent); }
+.chap .num {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: grid; place-items: center;
+  font-family: var(--f-en); font-weight: 700; font-size: 13px;
+  background: var(--paper-2); color: var(--ink);
+  flex-shrink: 0;
+}
+.chap .body { flex: 1; min-width: 0; }
+.chap .title { font-weight: 700; font-size: 14px; }
+.chap .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.chap .bar-mini {
+  height: 4px; background: var(--paper-2); border-radius: 999px; margin-top: 8px; overflow: hidden;
+}
+.chap .bar-mini > span { display: block; height: 100%; background: var(--accent); transition: width .4s; }
+
+/* Pillars */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.pillar {
+  border-radius: var(--r-md);
+  padding: 14px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  position: relative;
+}
+.pillar::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0; top: 0; bottom: 0;
+  width: 4px;
+  border-start-start-radius: var(--r-md);
+  border-end-start-radius: var(--r-md);
+  background: var(--p);
+}
+.pillar .lbl {
+  font-family: var(--f-en);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--p);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.pillar .content { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.pillar .content b { color: var(--ink); font-weight: 700; }
+.pillar.pc { --p: var(--p-class); }
+.pillar.pm { --p: var(--p-moa); }
+.pillar.pa { --p: var(--p-ae); }
+.pillar.pd { --p: var(--p-diff); }
+.pillar.pi { --p: var(--p-ci); }
+.pillar.ps { --p: var(--p-spec); }
+.pillar.pk { --p: var(--p-dis); }
+.pillar.px { --p: var(--p-ind); }
+.pillar.pz { --p: var(--p-ms); background: linear-gradient(0deg, rgba(185,131,59,.08), rgba(185,131,59,.02)); }
+
+/* Flashcard */
+.card-stage {
+  perspective: 1400px;
+  margin: 20px 0;
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+}
+.flashcard {
+  width: 100%;
+  max-width: 560px;
+  min-height: 340px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.2,.9,.3,1.1);
+  cursor: pointer;
+}
+.flashcard.flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute;
+  inset: 0;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  backface-visibility: hidden;
+  box-shadow: 0 10px 30px -14px rgba(0,0,0,.25);
+}
+.face.back { transform: rotateY(180deg); }
+.face .tag {
+  font-family: var(--f-en);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.face .q {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.face .a {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.face .a .pill {
+  display: inline-block;
+  background: var(--paper-2);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  margin: 1px 2px;
+}
+.face .hint {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-end: 18px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.rate-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 560px;
+  margin-inline: auto;
+}
+.rate-row.hidden { display: none; }
+.rate {
+  padding: 12px 10px;
+  border: 1px solid var(--rule);
+  background: var(--card);
+  border-radius: var(--r-md);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: transform .1s, background .15s;
+}
+.rate:hover { transform: translateY(-1px); }
+.rate.again { border-color: var(--bad); color: var(--bad); }
+.rate.good { border-color: var(--accent); color: var(--accent); }
+.rate.easy { border-color: var(--good); color: var(--good); }
+
+/* Quiz */
+.quiz-wrap { max-width: 640px; margin: 0 auto; }
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.lives { font-size: 18px; letter-spacing: 2px; }
+.question {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  margin-bottom: 14px;
+}
+.q-text { font-weight: 700; font-size: 17px; line-height: 1.5; }
+.q-sub { color: var(--muted); font-size: 12px; margin-top: 6px; font-family: var(--f-en); letter-spacing: 0.05em; text-transform: uppercase; }
+.choices { display: grid; gap: 8px; }
+.choice {
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 13px 15px;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  transition: border-color .12s, background .15s, transform .08s;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.choice:hover { border-color: var(--accent); }
+.choice.correct { border-color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--card)); }
+.choice.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--card)); }
+.choice:disabled { cursor: default; }
+.explain {
+  background: var(--paper-2);
+  border-inline-start: 3px solid var(--accent-2);
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.explain.hidden { display: none; }
+.next-btn {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  background: var(--accent-2);
+  color: #fff;
+  border: 0;
+  border-radius: var(--r-md);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: filter .15s;
+}
+.next-btn:hover { filter: brightness(1.08); }
+.next-btn.hidden { display: none; }
+
+/* Match */
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 16px 0;
+}
+@media (max-width: 560px) { .match-grid { grid-template-columns: repeat(3, 1fr); } }
+.match-tile {
+  background: var(--card);
+  border: 1.5px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 14px 8px;
+  min-height: 72px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s, border-color .15s, background .15s;
+  font-family: var(--f-en);
+  line-height: 1.25;
+  word-break: break-word;
+}
+.match-tile.sel { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--card)); transform: translateY(-2px); }
+.match-tile.matched { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--card)); color: var(--good); cursor: default; }
+.match-tile.miss { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--card)); }
+
+/* Products */
+.prods {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+.prod {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 16px;
+  cursor: pointer;
+  transition: border-color .12s, transform .12s;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+  position: relative;
+}
+.prod:hover { border-color: var(--accent); transform: translateY(-2px); }
+.prod .brand {
+  font-family: var(--f-en);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--accent);
+}
+.prod .generic { font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin-top: 2px; }
+.prod .class { font-size: 12px; margin-top: 8px; color: var(--ink-2); }
+.prod.unlocked::after {
+  content: "✓";
+  position: absolute;
+  top: 10px;
+  inset-inline-end: 12px;
+  color: var(--good);
+  font-weight: 900;
+  font-size: 14px;
+}
+
+/* Interview */
+.iq {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+  margin-bottom: 14px;
+}
+.iq .ask {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.iq .ans {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--rule);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.iq .ans.hidden { display: none; }
+.iq-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.iq-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+  color: var(--ink);
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+.iq-btn.primary { background: var(--accent-2); color: #fff; border-color: var(--accent-2); }
+
+/* Speed */
+.timer {
+  font-family: var(--f-en);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 6px 14px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.timer.low { color: var(--bad); border-color: var(--bad); }
+
+/* Achievements */
+.badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.badge {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 16px 12px;
+  text-align: center;
+  opacity: .4;
+  transition: opacity .2s;
+}
+.badge.earned { opacity: 1; border-color: var(--accent); background: linear-gradient(0deg, rgba(185,131,59,.08), rgba(185,131,59,.02)); }
+.badge .ico { font-size: 28px; line-height: 1; margin-bottom: 6px; }
+.badge .ttl { font-size: 12px; font-weight: 700; }
+.badge .dsc { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* Toast */
+.toast-stack {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 10px 16px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 600;
+  animation: pop .3s ease-out, fade 2.5s forwards;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,.3);
+}
+.toast.good { background: var(--good); color: #fff; }
+.toast.badge { background: var(--accent); color: #fff; }
+.toast.level { background: var(--accent-2); color: #fff; font-size: 14px; }
+@keyframes pop { from { transform: translateY(20px); opacity: 0; } }
+@keyframes fade { 0%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+
+/* Nav back */
+.back {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  padding: 4px 0;
+  margin-bottom: 12px;
+}
+.back:hover { color: var(--accent); }
+
+/* Filter row */
+.filt {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 10px 0 16px;
+}
+.filt button {
+  padding: 6px 12px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.filt button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Rapid-fire list */
+.rfq {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.rfq .q { font-weight: 700; font-size: 14px; }
+.rfq .a { margin-top: 8px; color: var(--ink-2); font-size: 13.5px; line-height: 1.55; display: none; }
+.rfq.open .a { display: block; }
+.rfq .q::after { content: " +"; color: var(--muted); font-weight: 400; }
+.rfq.open .q::after { content: " −"; }
+
+/* Brand index */
+.brand-index {
+  columns: 2;
+  column-gap: 20px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 560px) { .brand-index { columns: 1; } }
+.brand-index .letter {
+  break-inside: avoid;
+  margin-bottom: 14px;
+}
+.brand-index .letter h4 {
+  font-family: var(--f-en);
+  font-size: 14px;
+  color: var(--accent);
+  margin: 0 0 4px;
+  letter-spacing: 0.05em;
+}
+.brand-index .letter div { padding-inline-start: 4px; color: var(--ink-2); }
+.brand-index .letter b { color: var(--ink); font-family: var(--f-en); }
+
+/* End screens */
+.end {
+  text-align: center;
+  padding: 40px 16px;
+}
+.end .big { font-size: 42px; margin: 12px 0; }
+.end h2 { font-size: 24px; margin-bottom: 6px; }
+.end p { color: var(--muted); margin: 6px 0; }
+.end .cta { margin-top: 18px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.btn {
+  padding: 11px 20px;
+  background: var(--accent-2);
+  color: #fff;
+  border: 0;
+  border-radius: var(--r-md);
+  font: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+
+/* Progress bar on top of quiz/flash */
+.progress-top {
+  height: 4px;
+  background: var(--paper-2);
+  border-radius: 999px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.progress-top > span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+
+<div class="bar">
+  <div class="wrap bar-inner">
+    <a class="logo" href="#home" id="logoLink">
+      <span class="logo-mark">Rx</span>
+      <span id="brandTxt">MS Pharma Quest</span>
+    </a>
+    <div class="bar-stats">
+      <div class="xp-outer" title="Level progress"><div class="xp-fill" id="xpBar"></div></div>
+      <div class="chip" id="lvlChip">Lv <b>1</b></div>
+      <div class="chip streak" id="streakChip">🔥 <b>0</b></div>
+      <button class="chip btn" id="langBtn" type="button">EN</button>
+      <button class="chip btn" id="themeBtn" type="button">◐</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="v-home" class="view"></section>
+  <section id="v-chapters" class="view hidden"></section>
+  <section id="v-chapter" class="view hidden"></section>
+  <section id="v-flash" class="view hidden"></section>
+  <section id="v-quiz" class="view hidden"></section>
+  <section id="v-match" class="view hidden"></section>
+  <section id="v-speed" class="view hidden"></section>
+  <section id="v-interview" class="view hidden"></section>
+  <section id="v-products" class="view hidden"></section>
+  <section id="v-product" class="view hidden"></section>
+  <section id="v-rapid" class="view hidden"></section>
+  <section id="v-brands" class="view hidden"></section>
+  <section id="v-badges" class="view hidden"></section>
+</main>
+
+<div class="toast-stack" id="toasts"></div>
+
+<script>
+/* ============================================================
+   CONTENT DATABASE — extracted from MS Pharma Interview Guide
+   ============================================================ */
+window.MSPQ = {};
+
+MSPQ.products = [
+  { id: 'senergy', brand: 'Senergy®', generic: 'Amlodipine + Valsartan', form: 'Film-coated tab', klass: 'CCB + ARB', chapter: 'cardio',
+    pitch: 'Fixed-dose combination of a DHP calcium-channel blocker and an angiotensin-II receptor blocker. Indicated for essential hypertension not controlled on monotherapy.',
+    benefit: 'Complementary mechanisms; the ARB reduces amlodipine-induced ankle edema (venodilation balances arteriolar dilation) + one tablet = better adherence.',
+    safety: 'Do NOT combine with ACEi or aliskiren (dual RAS blockade → hyperkalemia, AKI, hypotension). Contraindicated in pregnancy. MS Pharma issued a DHPC with SFDA on this in Feb 2026.' },
+  { id: 'coanginet', brand: 'Co-Anginet®', generic: 'Valsartan + Hydrochlorothiazide', form: '80/12.5 · 160/12.5 · 160/25 mg', klass: 'ARB + Thiazide', chapter: 'cardio',
+    pitch: 'The ARB counteracts the hypokalemia and hyperuricemia caused by the thiazide. Thiazide shrinks plasma volume, which activates RAS → ARB blocks it.',
+    benefit: 'Potassium balanced by RAS blockade. One tablet = better adherence than two.',
+    safety: 'Gout, hyponatremia, pregnancy, sulfa allergy.' },
+  { id: 'acloranplus', brand: 'Acloran Plus®', generic: 'Candesartan + Amlodipine + HCTZ', form: 'Capsule 16/10/12.5 mg', klass: 'Triple HTN combo', chapter: 'cardio',
+    pitch: 'Triple therapy in one capsule for Stage-2 hypertension already on three drugs — simplifies regimen, improves adherence.',
+    benefit: 'ARB + CCB + diuretic in one dose; covers three mechanisms (RAS block, vasodilation, volume).',
+    safety: 'Pregnancy, bilateral renal artery stenosis, hyperkalemia with aliskiren, sulfa allergy.' },
+  { id: 'obsol', brand: 'Obsol®', generic: 'Bisoprolol', form: '5 · 10 mg tab', klass: 'β1-selective β-blocker', chapter: 'cardio',
+    pitch: 'Cardioselective β-blocker proven to reduce mortality in HFrEF, safe in COPD (dose-dependent), suitable for angina and post-MI.',
+    benefit: 'Once-daily, high β1 selectivity, mortality benefit in HFrEF (one of the three proven BBs with carvedilol and metoprolol succinate).',
+    safety: 'Avoid in asthma, 2nd/3rd AV block, decompensated HF, cardiogenic shock.' },
+  { id: 'ravildo', brand: 'Ravildo®', generic: 'Carvedilol', form: '3.125 mg … tab', klass: 'α1 + β blocker', chapter: 'cardio',
+    pitch: 'α1 blockade adds extra afterload reduction on top of β-block; antioxidant effect. Mortality benefit in HFrEF.',
+    benefit: 'Start low (3.125 mg BID with food), go slow — titrate every 2 weeks. Take WITH food to reduce orthostatic hypotension.',
+    safety: 'Avoid in asthma, decompensated HF, severe bradycardia. First-dose caution for orthostasis.' },
+  { id: 'glytix', brand: 'Glytix®', generic: 'Sitagliptin', form: '25 · 50 · 100 mg tab', klass: 'DPP-4 inhibitor', chapter: 'diabetes',
+    pitch: 'Oral DPP-4i that boosts endogenous incretins (GLP-1, GIP) → glucose-dependent insulin release → low hypoglycemia risk, weight-neutral.',
+    benefit: 'Once daily with or without food. Three strengths covering renal dosing (25 mg if eGFR <30, 50 mg if 30–45, 100 mg if ≥45). Suitable for elderly.',
+    safety: 'Rare pancreatitis — stop if persistent severe abdominal pain. Dose-adjust in CKD.' },
+  { id: 'ponizex', brand: 'Ponizex®', generic: 'Pantoprazole', form: '40 mg IV vial', klass: 'PPI', chapter: 'gi',
+    pitch: 'IV PPI for hospitalized patients who cannot take oral — upper GI bleed, post-op, ICU stress ulcer prophylaxis.',
+    benefit: 'Least CYP interactions among PPIs → safer in ICU patients on polypharmacy (warfarin, clopidogrel, phenytoin).',
+    safety: 'Long-term: hypomagnesemia, B12 deficiency, fracture risk, C. difficile. Rebound acid on sudden stop.' },
+  { id: 'triova', brand: 'Triova®', generic: 'Tiotropium', form: 'Inhalation powder, hard capsule', klass: 'LAMA', chapter: 'resp',
+    pitch: 'Long-acting muscarinic antagonist (LAMA) for COPD maintenance — reduces exacerbations, improves lung function. Add-on in severe asthma.',
+    benefit: 'Once-daily dose. 24-hour bronchodilation. Reduces mucus secretion.',
+    counseling: 'Capsule DO NOT swallow — insert into HandiHaler-type device, pierce, inhale deeply (hear rattle) 5–10 s breath-hold. Keep powder away from eyes (glaucoma risk).' },
+  { id: 'iris', brand: 'Iris®', generic: 'Desloratadine', form: '0.5 mg/ml syrup (OTC)', klass: '2nd-gen H1 antihistamine', chapter: 'resp',
+    pitch: 'Non-sedating antihistamine for allergic rhinitis and urticaria. Active metabolite of loratadine — long acting.',
+    benefit: 'Syrup form suitable for children (1.25 mg if 1–5 y, 2.5 mg if 6–11 y, 5 mg if ≥12 y). OTC in KSA.',
+    counseling: 'Once daily. Add saline nasal irrigation + avoid triggers (dust mites, pollen).' },
+  { id: 'cifogru', brand: 'Cifogru®', generic: 'Ciprofloxacin', form: '2 mg/ml IV infusion', klass: 'Fluoroquinolone', chapter: 'abx',
+    pitch: 'IV fluoroquinolone for hospital use — nosocomial G− infections, complicated UTI/pyelonephritis, intra-abdominal (with metronidazole), bone/joint, febrile neutropenia.',
+    benefit: 'Best FQ activity against Pseudomonas. Twice-daily IV, good tissue penetration.',
+    safety: 'QT prolongation, tendinopathy (esp. elderly/steroids), raises theophylline, interacts with tizanidine, blood sugar monitoring in diabetics, dose-adjust in renal impairment.' },
+  { id: 'cangin', brand: 'Cangin®', generic: 'Caspofungin', form: '50 · 70 mg vial', klass: 'Echinocandin', chapter: 'abx',
+    pitch: 'First-line for candidemia and invasive candidiasis — effective against fluconazole-resistant Candida (C. glabrata, krusei). Aspergillosis salvage therapy.',
+    benefit: 'Loading dose 70 mg day 1 then 50 mg daily (70 mg if >80 kg or with enzyme inducers). Low renal toxicity vs amphotericin.',
+    safety: 'IV infusion 1 h. Don\'t mix with glucose. LFT monitoring. Histamine-like reactions.' },
+  { id: 'seizet', brand: 'Seizet®', generic: 'Lamotrigine', form: '25/100 mg chewable/dispersible', klass: 'Na-channel AED', chapter: 'cns',
+    pitch: 'Broad-spectrum AED + bipolar depression maintenance. Chews/disperses in water — great for children and patients with swallowing difficulty.',
+    benefit: 'Relatively safer in pregnancy (vs valproate), doesn\'t cause weight gain, no CYP enzyme induction.',
+    safety: 'Strict titration — rash risk → SJS. Faster titration with valproate (↑ lamotrigine levels). Stop and call doctor on skin rash in first 8 weeks.' },
+  { id: 'antagra', brand: 'Antagra®', generic: 'Levetiracetam', form: '500/1000 mg tab', klass: 'SV2A modulator AED', chapter: 'cns',
+    pitch: 'Broad-spectrum AED — focal and generalized. Minimal drug interactions (not metabolized by CYP). Second-line for status epilepticus after benzos.',
+    benefit: 'No TDM usually needed. IV:oral 1:1 conversion. Relatively safe in pregnancy. Dose-adjust in renal impairment.',
+    safety: 'Behavioral changes (irritability, aggression, depression) — counsel patient.' },
+  { id: 'kepam', brand: 'Kepam®', generic: 'Levetiracetam IV', form: '100 mg/ml IV', klass: 'SV2A modulator (IV)', chapter: 'cns',
+    pitch: 'IV form for hospital use — status epilepticus (second-line after benzos), patients unable to swallow, perioperative seizure control.',
+    benefit: 'Fast infusion, broad spectrum, minimal interactions.',
+    safety: 'Behavioral changes. Renal dose adjustment.' },
+  { id: 'ralzyo', brand: 'Ralzyo®', generic: 'Rasagiline', form: '0.5/1 mg tab', klass: 'MAO-B inhibitor', chapter: 'cns',
+    pitch: 'Irreversible MAO-B inhibitor for Parkinson\'s — monotherapy early, adjunct with levodopa to reduce "off" time.',
+    benefit: 'Once daily. 1 mg doesn\'t need Tyramine-restricted diet at normal doses.',
+    safety: 'Avoid other MAOIs, pethidine, sympathomimetics, dextromethorphan. Caution with SSRI/SNRI/TCA (serotonin syndrome). Reduce to 0.5 mg with ciprofloxacin (CYP1A2).' },
+  { id: 'axepta', brand: 'Axepta®', generic: 'Atomoxetine', form: '10–60 mg caps', klass: 'Non-stimulant NRI', chapter: 'cns',
+    pitch: 'Non-stimulant ADHD treatment — selective norepinephrine reuptake inhibitor acting mainly in prefrontal cortex. No abuse potential, no scheduled drug.',
+    benefit: '24-hour coverage with once-daily dose. Suitable for patients with tics, anxiety, or abuse history.',
+    counseling: 'Capsule NOT to be opened. Full effect needs weeks. Monitor BP/HR and growth in children.' },
+  { id: 'orziban', brand: 'Orziban®', generic: 'Rizatriptan', form: 'Orodispersible tab', klass: 'Triptan', chapter: 'nsaids',
+    pitch: 'ODT (orally disintegrating) triptan for acute migraine — dissolves on the tongue without water, useful during nausea.',
+    benefit: '10 mg at migraine onset, can repeat after 2 h (max 20 mg/24 h — 5 mg max if on propranolol).',
+    safety: 'Not for prophylaxis. Avoid in IHD, stroke/TIA, PVD, uncontrolled HTN, hemiplegic/basilar migraine. Separate from ergotamine/another triptan by 24 h.' },
+  { id: 'modzal', brand: 'Modzal®', generic: 'Midazolam', form: '5 mg/5 ml · 15 mg/3 ml inj', klass: 'Short-acting benzodiazepine', chapter: 'cns',
+    pitch: 'Procedural sedation, premedication, ICU sedation, status epilepticus (IM/buccal/nasal when IV access difficult).',
+    benefit: 'Rapid onset, short duration. Antidote = Flumazenil.',
+    safety: 'Respiratory depression — especially with opioids. Not epilepticus first-line (benzodiazepines are but IV lorazepam/diazepam first).' },
+  { id: 'averaz', brand: 'Averaz®', generic: 'Azacitidine', form: '100 mg vial', klass: 'Hypomethylating agent', chapter: 'onc',
+    pitch: 'Oncology — MDS and AML in patients not fit for intensive chemotherapy.',
+    benefit: 'Subcutaneous or IV. Hypomethylation reactivates tumor-suppressor genes.',
+    safety: 'Myelosuppression, injection-site reactions, nausea.' }
+];
+
+/* ===== CHAPTERS with drug classes ===== */
+MSPQ.chapters = [
+  {
+    id: 'cardio', num: 2, ico: '❤️', titleEn: 'Cardiovascular — Hypertension', titleAr: 'القلب وضغط الدم',
+    disease: 'Hypertension = sustained BP elevation; 90–95% essential (no clear cause), rest secondary (renal artery stenosis, hyperaldosteronism, pheochromocytoma, Cushing, drugs like NSAIDs/decongestants/OCPs).',
+    staging: 'Normal <120/<80 · Elevated 120–129/<80 · Stage 1 130–139 or 80–89 · Stage 2 ≥140 or ≥90 · Crisis >180 or >120 (urgent referral).',
+    products: ['senergy', 'coanginet', 'acloranplus', 'obsol', 'ravildo'],
+    classes: [
+      { id: 'thia', nameEn: 'Thiazide diuretics', examples: 'Hydrochlorothiazide (Esidrex), Indapamide (Natrilix), Chlorthalidone',
+        moa: 'Inhibit Na⁺/Cl⁻ symporter in distal convoluted tubule → natriuresis → ↓ plasma volume (early) → ↓ peripheral resistance (long-term).',
+        ae: 'Hypo-K, Na, Mg; HYPER-uricemia (gout), -glycemia, -lipidemia, -calcemia; photosensitivity; ED.',
+        ci: 'Gout, severe renal impairment (ineffective if CrCl <30 except metolazone/chlorthalidone), hypokalemia, sulfonamide allergy (caution).',
+        ind: 'HTN (first-line in elderly/black patients), CHF, kidney stones (Ca-based).',
+        pearl: 'HCTZ is inside Co-Anginet® and Acloran Plus®.' },
+      { id: 'loop', nameEn: 'Loop diuretics', examples: 'Furosemide (Lasix), Bumetanide (Burinex)',
+        moa: 'Inhibit Na⁺/K⁺/2Cl⁻ cotransporter (NKCC2) in thick ascending limb of Loop of Henle → most potent diuresis.',
+        ae: 'Hypo-K, -Ca, -Mg; dehydration; ototoxicity (high IV doses); hyperuricemia.',
+        ci: 'Anuria, severe hypovolemia.',
+        ind: 'Edema (HF, renal failure), acute pulmonary edema.' },
+      { id: 'ksp', nameEn: 'K-sparing diuretics', examples: 'Spironolactone/Eplerenone (aldosterone antagonists), Amiloride, Triamterene',
+        moa: 'Spironolactone: aldosterone receptor antagonist. Amiloride/Triamterene: block ENaC in collecting duct.',
+        ae: 'Hyperkalemia; spironolactone: gynecomastia, menstrual irregularity (anti-androgenic).',
+        ci: 'Hyperkalemia, severe renal failure, with K supplements/ACEi (caution).',
+        ind: 'HFrEF (spironolactone mortality benefit), resistant HTN, primary hyperaldosteronism.' },
+      { id: 'bb', nameEn: 'β-Blockers', examples: 'Propranolol (Inderal), Atenolol (Tenormin), Bisoprolol (Obsol®), Metoprolol, Carvedilol (Ravildo®)',
+        moa: 'Block β1 in heart (↓ HR, ↓ contractility → ↓ CO) + block β1 on juxtaglomerular cells (↓ renin release).',
+        ae: 'Bradycardia, fatigue, cold extremities, bronchospasm (β2), masks hypoglycemia (tachycardia/tremor — sweating remains), ED, vivid dreams (lipophilic), rebound tachycardia on sudden stop.',
+        ci: 'Asthma (especially non-selective), 2nd/3rd AV block, sick sinus, severe bradycardia, cardiogenic shock, decompensated HF.',
+        ind: 'HTN, angina, post-MI, HFrEF (bisoprolol, carvedilol, metoprolol succinate), rate control in AF, migraine prophylaxis (propranolol), essential tremor, thyrotoxicosis.',
+        pearl: 'HFrEF-proven BBs = Bisoprolol (Obsol®), Carvedilol (Ravildo®), Metoprolol succinate. Carvedilol rule: start low 3.125 mg BID, titrate every 2 weeks.' },
+      { id: 'acei', nameEn: 'ACE inhibitors', examples: 'Captopril (Capoten), Enalapril (Renitec), Lisinopril (Zestril), Perindopril (Coversyl), Ramipril (Tritace)',
+        moa: 'Inhibit angiotensin-converting enzyme → ↓ angiotensin II (vasoconstrictor) + ↓ aldosterone. ACE = Kininase II → also ↓ bradykinin breakdown.',
+        ae: 'DRY cough (5–20%, bradykinin + prostaglandins) · angioedema (rare but serious) · hyperkalemia · first-dose hypotension · ↑ creatinine · teratogenic (fetal renal toxicity 2nd/3rd trimester).',
+        ci: 'Pregnancy, history of angioedema, bilateral renal artery stenosis, hyperkalemia, with aliskiren in DM/CKD.',
+        ind: 'HTN, HFrEF, post-MI, diabetic nephropathy/proteinuria (renoprotective).',
+        pearl: 'Why dry cough? ACE normally breaks down bradykinin & substance P. Blocking ACE → bradykinin accumulates in respiratory tract → stimulates prostaglandins → persistent dry non-productive cough. Fix: switch to ARB.' },
+      { id: 'arb', nameEn: 'ARBs', examples: 'Losartan (Cozaar), Valsartan (Diovan, Senergy®, Co-Anginet®), Candesartan (Atacand, Acloran Plus®), Irbesartan, Telmisartan, Olmesartan (Olmetec)',
+        moa: 'Block AT1 receptor directly → same benefit as ACEi WITHOUT affecting bradykinin.',
+        ae: 'Hyperkalemia, dizziness, ↑ creatinine — cough much less · teratogenic.',
+        ci: 'Pregnancy, history of angioedema (caution), bilateral renal artery stenosis.',
+        ind: 'Same as ACEi — HTN, HFrEF, diabetic nephropathy, post-MI.',
+        pearl: 'Losartan is mildly uricosuric → good choice in HTN + gout.' },
+      { id: 'ccb-dhp', nameEn: 'Calcium-channel blockers — DHP', examples: 'Amlodipine (Norvasc, Senergy®, Acloran Plus®), Nifedipine (Adalat), Felodipine',
+        moa: 'Block L-type Ca²⁺ channels in vascular smooth muscle → arteriolar vasodilation.',
+        ae: 'Ankle edema (pre-capillary arteriolar dilation without venous dilation → ↑ capillary pressure), flushing, headache, reflex tachycardia, gingival hyperplasia.',
+        ci: 'Unstable angina (short-acting nifedipine).',
+        ind: 'HTN (first-line in elderly/black patients), angina.' },
+      { id: 'ccb-ndhp', nameEn: 'CCBs — Non-DHP', examples: 'Verapamil (Isoptin), Diltiazem (Dilzem)',
+        moa: 'Block L-type Ca²⁺ channels mainly in heart (SA/AV node) → ↓ HR & conduction (also antiarrhythmic).',
+        ae: 'Bradycardia, AV block, constipation (verapamil).',
+        ci: 'HFrEF, AV block, with β-blockers (dangerous — heart block risk).',
+        ind: 'HTN, angina, rate control in AF/SVT.' }
+    ],
+    mcq: [
+      { q: 'Why does ACEi cause dry cough?', c: ['↑ bradykinin accumulation', '↓ cortisol', 'Direct lung toxicity', 'Histamine release'], a: 0, exp: 'ACE = Kininase II. Blocking it accumulates bradykinin → stimulates prostaglandins → persistent dry non-productive cough in 5–20% of patients.' },
+      { q: 'Which β-blocker is best for HTN + migraine prophylaxis?', c: ['Propranolol', 'Esmolol', 'Atenolol', 'Nebivolol'], a: 0, exp: 'Propranolol — non-selective, lipophilic (crosses BBB) → used for migraine prophylaxis, essential tremor, performance anxiety, thyrotoxicosis.' },
+      { q: 'Classic ADR of DHP calcium-channel blockers?', c: ['Ankle edema', 'Dry cough', 'Hyperkalemia', 'Constipation'], a: 0, exp: 'Pre-capillary arteriolar dilation without matching venous dilation → ↑ capillary pressure → ankle edema. Balanced by adding an ARB (why Senergy® works).' },
+      { q: 'Why does Senergy® combine amlodipine with valsartan?', c: ['ARB vasodilates veins → counteracts amlodipine ankle edema + complementary MOA', 'Both drugs are diuretics', 'Valsartan increases amlodipine levels', 'Reduces potassium loss'], a: 0, exp: 'ARB venodilation balances DHP arteriolar dilation → less ankle edema. Also complementary RAS blockade + vasodilation. One pill = better adherence.' },
+      { q: 'A hypertensive patient on ACEi develops persistent dry cough. Best management?', c: ['Switch to an ARB (e.g. valsartan)', 'Add antitussive', 'Add antihistamine', 'Stop the drug — no alternative'], a: 0, exp: 'Switch to ARB — it blocks AT1 directly without affecting bradykinin, so no cough. Angioedema → emergency, stop and avoid ARB too.' },
+      { q: 'Which combination is CONTRAINDICATED?', c: ['ACEi + ARB in diabetic nephropathy', 'β-blocker + ACEi', 'Thiazide + ARB', 'CCB + ARB'], a: 0, exp: 'Dual RAS blockade (ACEi + ARB) → hyperkalemia, AKI, hypotension. MS Pharma issued DHPC with SFDA Feb 2026 for Senergy® on this.' }
+    ]
+  },
+  {
+    id: 'lipid', num: 3, ico: '🧈', titleEn: 'Dyslipidemia · Antiplatelets · Anticoagulants', titleAr: 'الدهون ومضادات التخثر',
+    disease: 'Dyslipidemia: ↑ LDL-C, ↓ HDL, or ↑ TG → atherosclerosis → MI/stroke/PAD. Primary goal: lower LDL. Secondary causes: hypothyroidism, diabetes, nephrotic syndrome, drugs (thiazides, steroids, retinoids).',
+    products: [],
+    classes: [
+      { id: 'statin', nameEn: 'Statins (HMG-CoA reductase inhibitors)', examples: 'Atorvastatin (Lipitor), Rosuvastatin (Crestor), Simvastatin (Zocor), Pravastatin, Pitavastatin',
+        moa: 'Inhibit HMG-CoA reductase (rate-limiting step of cholesterol synthesis) → ↓ cholesterol in cell → ↑ LDL receptors → pull LDL from blood. Pleiotropic: plaque stabilization, anti-inflammatory.',
+        ae: 'Myopathy → Myositis → Rhabdomyolysis (rare, ↑ CK + dark urine → renal failure). ↑ LFTs. GI upset, headache. New-onset diabetes (small signal).',
+        ci: 'Active liver disease, unexplained persistent ↑ transaminases, pregnancy & breastfeeding.',
+        ind: 'Primary & secondary prevention of ASCVD (post MI/stroke), diabetics ≥40, mixed dyslipidemia.',
+        pearl: 'Dealing with myopathy: Severe (muscle pain + dark urine) → STOP, check CK + renal. Mild → check CK + LFTs + Vit D; switch to rosuvastatin/pravastatin or lower dose. Beware CYP3A4 inhibitors (clarithromycin, itraconazole, grapefruit) + gemfibrozil with simva/atorva.' },
+      { id: 'ezet', nameEn: 'Ezetimibe', examples: 'Ezetrol',
+        moa: 'Inhibits NPC1L1 protein in intestine → ↓ cholesterol absorption.',
+        ae: 'Generally well tolerated.',
+        ind: 'Add-on to statin for further LDL reduction.' },
+      { id: 'fib', nameEn: 'Fibrates', examples: 'Fenofibrate (Lipanthyl), Gemfibrozil',
+        moa: 'PPAR-α agonists → ↑ lipoprotein lipase → ↓↓ TG, ↑ HDL.',
+        ae: 'Myopathy (esp. with statin), gallstones, hyperuricemia.',
+        ind: 'Hypertriglyceridemia (>500 mg/dL to prevent pancreatitis).' },
+      { id: 'cox1', nameEn: 'Aspirin (COX-1 inhibitor)', examples: 'Aspirin (Aspirin protect, Juspirin 81)',
+        moa: 'Irreversible acetylation of COX-1 → ↓ TXA2 for the platelet\'s life (7–10 days).',
+        ae: 'GI ulcer/bleeding, bronchospasm (aspirin-sensitive asthma), Reye\'s syndrome (<16 y with viral illness).',
+        ind: 'Antiplatelet 75–100 mg (81 mg). Loading dose in ACS 150–300 mg (chewed). Analgesic/antipyretic 300–1000 mg every 4–6 h (max 4 g).' },
+      { id: 'p2y12', nameEn: 'P2Y12 inhibitors', examples: 'Clopidogrel (Plavix), Prasugrel, Ticagrelor (Brilinta)',
+        moa: 'Block ADP receptor → ↓ platelet activation. Clopidogrel = prodrug via CYP2C19.',
+        ae: 'Bleeding; TTP (rare).',
+        pearl: 'Omeprazole/Esomeprazole (CYP2C19) ↓ clopidogrel activation → use Pantoprazole (Ponizex®) instead.' },
+      { id: 'vka', nameEn: 'Warfarin', examples: 'Marevan, Coumadin',
+        moa: 'Inhibits VKORC1 → ↓ factors II, VII, IX, X. Monitor INR (target 2–3).',
+        ae: 'Bleeding, teratogenic (Vit K), many interactions.' }
+    ],
+    mcq: [
+      { q: 'What is the biggest concern with simvastatin + clarithromycin?', c: ['Rhabdomyolysis via CYP3A4 inhibition', 'Hypoglycemia', 'QT prolongation', 'Renal failure'], a: 0, exp: 'Clarithromycin inhibits CYP3A4 → ↑ simvastatin levels → myopathy/rhabdomyolysis. Switch to rosuvastatin or pravastatin (not CYP3A4).' },
+      { q: 'Why switch from omeprazole to pantoprazole in a patient on clopidogrel?', c: ['Omeprazole/esomeprazole are CYP2C19 inhibitors — reduce clopidogrel activation', 'Pantoprazole is cheaper', 'Omeprazole causes bleeding', 'All PPIs are the same'], a: 0, exp: 'Clopidogrel is a prodrug activated by CYP2C19. Omeprazole/esomeprazole inhibit CYP2C19 → ↓ antiplatelet effect. Pantoprazole (Ponizex®) has least CYP interaction.' },
+      { q: 'Antiplatelet dose of aspirin?', c: ['75–100 mg (81 mg) daily', '500 mg TID', '1 g daily', '300 mg every 4 h'], a: 0, exp: 'Low-dose daily = antiplatelet. ACS loading = 150–300 mg chewed. Analgesic = 300–1000 mg every 4–6 h (max 4 g).' }
+    ]
+  },
+  {
+    id: 'diabetes', num: 4, ico: '🍬', titleEn: 'Diabetes — Insulins & Antidiabetics', titleAr: 'السكري والإنسولين',
+    disease: 'Type 1: autoimmune β-cell destruction → absolute insulin deficiency, DKA risk. Type 2: insulin resistance + relative deficiency, obesity/genetic. Dx: FPG ≥126, OGTT ≥200, HbA1c ≥6.5%, random ≥200 + symptoms. Target HbA1c <7%.',
+    products: ['glytix'],
+    classes: [
+      { id: 'ins', nameEn: 'Insulins', examples: 'Rapid: Aspart (NovoRapid), Lispro (Humalog), Glulisine (Apidra). Short: Actrapid, Humulin R. Intermediate (NPH): Insulatard. Long: Glargine (Lantus), Detemir (Levemir). Ultra-long: Degludec (Tresiba). Premixed: Mixtard 30, NovoMix 30.',
+        moa: 'Binds insulin receptor (tyrosine kinase) → ↑ GLUT4 glucose uptake in muscle/fat, ↓ hepatic glucose output, anabolic.',
+        ae: 'Hypoglycemia, weight gain, lipodystrophy (rotate sites), hypokalemia.',
+        pearl: 'Peakless = Glargine, Detemir, Degludec → less hypoglycemia, once daily basal. Rapid acts 10–20 min, peaks 1–2 h. NPH cloudy — roll before use.' },
+      { id: 'metformin', nameEn: 'Metformin (Biguanide)', examples: 'Glucophage, Glucophage XR',
+        moa: '↓ Hepatic gluconeogenesis (AMPK activation), ↑ peripheral insulin sensitivity, ↓ intestinal glucose absorption. Doesn\'t stimulate insulin → no hypoglycemia alone.',
+        ae: 'GI (diarrhea, metallic taste — start low with food or XR), B12 deficiency, rare lactic acidosis.',
+        ci: 'eGFR <30, DKA, HF decompensated, severe liver disease, alcohol dependence, hold before/with iodinated contrast.',
+        ind: 'Type 2 DM first-line. Also PCOS, prediabetes, gestational DM, antipsychotic weight gain.' },
+      { id: 'su', nameEn: 'Sulfonylureas', examples: 'Glibenclamide (Daonil), Gliclazide (Diamicron MR), Glimepiride (Amaryl)',
+        moa: 'Close ATP-sensitive K⁺ channels on β-cells → depolarization → Ca²⁺ influx → insulin release (glucose-INDEPENDENT → hypoglycemia).',
+        ae: 'Hypoglycemia (esp. glibenclamide, elderly, renal), weight gain. Gliclazide = lower risk.',
+        ci: 'Type 1 DM, DKA, severe renal/hepatic failure, sulfa allergy (caution).',
+        ind: 'Type 2 DM add-on.' },
+      { id: 'dpp4', nameEn: 'DPP-4 inhibitors (Gliptins)', examples: 'Sitagliptin (Glytix®, Januvia), Vildagliptin (Galvus), Linagliptin (Trajenta)',
+        moa: 'Inhibit DPP-4 enzyme that degrades incretins → ↑ active GLP-1 & GIP → glucose-dependent ↑ insulin, ↓ glucagon.',
+        ae: 'Generally well tolerated: nasopharyngitis, headache; rare pancreatitis, joint pain. Weight-neutral, low hypoglycemia unless combined with SU/insulin.',
+        ci: 'Type 1 DM, DKA, pancreatitis history (caution).',
+        ind: 'Type 2 DM monotherapy if metformin contraindicated, or add-on. Sitagliptin (Glytix®) has 3 strengths for renal dosing.',
+        pearl: 'Glytix® 25 mg if eGFR <30 · 50 mg if 30–45 · 100 mg if ≥45. Linagliptin needs no adjustment.' },
+      { id: 'sglt2', nameEn: 'SGLT2 inhibitors', examples: 'Dapagliflozin (Forxiga), Empagliflozin (Jardiance)',
+        moa: 'Block SGLT2 in proximal tubule → glucosuria (↓ glucose, ↓ weight, ↓ BP) — independent of insulin.',
+        ae: 'Genital mycotic infections & UTI, volume depletion, euglycemic DKA.',
+        ind: 'Type 2 DM, HF, CKD.' },
+      { id: 'glp1', nameEn: 'GLP-1 receptor agonists', examples: 'Liraglutide (Victoza), Semaglutide (Ozempic, Rybelsus), Dulaglutide (Trulicity)',
+        moa: 'Mimic GLP-1 → glucose-dependent insulin release, ↓ glucagon, slow gastric emptying, ↑ satiety (weight loss).',
+        ae: 'Nausea/vomiting, pancreatitis, gallbladder disease.',
+        ci: 'Medullary thyroid carcinoma or MEN2 history.' }
+    ],
+    mcq: [
+      { q: 'Which antidiabetic is BEST for an elderly type-2 patient with HTN and CKD (eGFR 25)?', c: ['Sitagliptin 25 mg (Glytix®)', 'Glibenclamide', 'Metformin', 'Pioglitazone'], a: 0, exp: 'DPP-4i weight-neutral, low hypoglycemia, dose-adjustable in CKD. Metformin CI if eGFR<30, SU dangerous hypoglycemia in elderly/renal.' },
+      { q: 'Difference between DPP-4 inhibitor and GLP-1 RA?', c: ['Both act on incretin axis; DPP-4i oral, weight-neutral; GLP-1 RA mostly injectable, weight-loss, more GI effects', 'Both lower A1c equally', 'GLP-1 RA is oral only', 'DPP-4 is first-line in type 1 DM'], a: 0, exp: 'DPP-4i raises endogenous GLP-1 modestly → moderate A1c reduction, weight-neutral. GLP-1 RA gives supraphysiological levels → greater A1c drop, weight loss, cardiovascular benefit, more nausea.' },
+      { q: 'Metformin is first-line for type 2 DM because it...', c: ['Doesn\'t cause hypoglycemia alone, is weight-neutral/loss, cardiovascular-safe, cheap', 'Stimulates insulin release directly', 'Works only in type 1', 'Is injectable'], a: 0, exp: 'Reduces hepatic gluconeogenesis + improves insulin sensitivity. No β-cell stimulation → no hypoglycemia as monotherapy.' }
+    ]
+  },
+  {
+    id: 'gi', num: 5, ico: '🍽️', titleEn: 'GI — Acid, H. pylori, IBS, Laxatives', titleAr: 'الجهاز الهضمي',
+    disease: 'GERD: acid reflux → heartburn, regurgitation, night cough. Peptic ulcer: H. pylori + NSAIDs most common. Red flags: hematemesis, melena, weight loss, dysphagia, age >55 with new symptoms → refer.',
+    products: ['ponizex'],
+    classes: [
+      { id: 'ppi', nameEn: 'Proton pump inhibitors', examples: 'Omeprazole (Losec), Esomeprazole (Nexium), Lansoprazole, Pantoprazole (Ponizex®, Controloc), Rabeprazole',
+        moa: 'Prodrugs — activated in parietal cell canaliculus, bind irreversibly to H⁺/K⁺-ATPase (final step of acid secretion). Take 30–60 min BEFORE food (need active pumps).',
+        ae: 'Long-term: ↓ Mg, B12, ↓ Ca absorption (fracture risk), pneumonia, C. difficile, rebound acid on sudden stop.',
+        ci: 'Hypersensitivity, caution with rilpivirine/atazanavir, osteoporosis.',
+        ind: 'GERD, erosive esophagitis, PUD, H. pylori eradication, NSAID ulcer prevention, ZES, stress ulcer prophylaxis.',
+        pearl: 'Ponizex® IV (pantoprazole 40 mg) = least CYP interactions among PPIs — chosen in ICU/polypharmacy, upper GI bleed.' },
+      { id: 'h2', nameEn: 'H2-receptor antagonists', examples: 'Famotidine (Pepcid), Cimetidine',
+        moa: 'Block histamine H2 receptor on parietal cell → ↓ acid (weaker than PPI, good for nocturnal).',
+        ae: 'Cimetidine: gynecomastia (anti-androgenic), CYP450 inhibitor.',
+        ind: 'Mild dyspepsia, add-on nocturnal.' },
+      { id: 'antac', nameEn: 'Antacids & Alginates', examples: 'Al(OH)₃+Mg(OH)₂ (Maalox), Gaviscon (sodium alginate)',
+        moa: 'Neutralize acid. Alginates form raft above stomach contents → prevent reflux.',
+        ae: 'Al → constipation, Mg → diarrhea, Al chelates antibiotics (separate by 2 h).',
+        ind: 'Quick relief, pregnancy GERD.' },
+      { id: 'anti-emetic', nameEn: 'Antiemetics', examples: 'Domperidone (Motilium), Metoclopramide (Primperan), Ondansetron (Zofran), Meclizine/Pyridoxine (Navidoxine) for pregnancy NVP',
+        moa: 'D2 antagonists (gastroprokinetic), 5HT3 antagonists (chemo), H1 (motion sickness).',
+        ae: 'Metoclopramide: extrapyramidal symptoms (crosses BBB), tardive dyskinesia. Domperidone: QT prolongation. Ondansetron: QT, constipation.',
+        pearl: 'Meclizine + Pyridoxine (Navidoxine) is the go-to for pregnancy nausea and vomiting.' },
+      { id: 'ibs', nameEn: 'Antispasmodics (IBS)', examples: 'Mebeverine (Duspatalin, Colospa), Hyoscine butylbromide (Buscopan)',
+        moa: 'Mebeverine: direct smooth muscle relaxant, NO anticholinergic effects. Buscopan: antimuscarinic (M3), doesn\'t cross BBB.',
+        pearl: 'IBS (chronic pain, no acute attack) → Mebeverine 135 mg TID 20 min BEFORE meals. Acute colic → Buscopan 10–20 mg 3–4×/day.' }
+    ],
+    mcq: [
+      { q: 'A smoker with GERD is on omeprazole with partial response. Best next step?', c: ['Check timing — PPI 30–60 min before meals; add lifestyle (stop smoking, elevate head, no late meals)', 'Double the dose immediately', 'Switch to antacid', 'Add NSAID'], a: 0, exp: 'Most PPI failures are timing/lifestyle. Omeprazole MUST be taken 30 min before meals to work — needs active proton pumps. Smoking relaxes LES.' },
+      { q: 'Which PPI has least CYP interactions (safest in polypharmacy)?', c: ['Pantoprazole (Ponizex® IV)', 'Omeprazole', 'Esomeprazole', 'Rabeprazole'], a: 0, exp: 'Pantoprazole has minimal CYP2C19 inhibition → safe with clopidogrel, warfarin, phenytoin. Ponizex® IV is the hospital workhorse.' },
+      { q: 'Best antispasmodic for chronic IBS pain?', c: ['Mebeverine (direct smooth muscle relaxant, no anticholinergic SE)', 'Buscopan', 'Loperamide', 'Metoclopramide'], a: 0, exp: 'Mebeverine (Duspatalin/Colospa) acts directly on smooth muscle without anticholinergic side effects — suitable for chronic use. Buscopan for acute colic.' }
+    ]
+  },
+  {
+    id: 'resp', num: 6, ico: '🫁', titleEn: 'Respiratory — Asthma/COPD, Allergy', titleAr: 'الجهاز التنفسي والحساسية',
+    disease: 'Asthma: chronic airway inflammation (eosinophilic, Th2) + reversible obstruction. COPD: mostly smoking, largely irreversible. Asthma backbone = ICS ± LABA. COPD backbone = bronchodilators (LAMA ± LABA), ICS only if frequent exacerbations/eosinophils.',
+    products: ['triova', 'iris'],
+    classes: [
+      { id: 'saba', nameEn: 'SABA (relievers)', examples: 'Salbutamol (Ventolin), Terbutaline (Bricanyl)',
+        moa: 'Activate β2 → bronchial smooth muscle relaxation (via ↑ cAMP).',
+        ae: 'Tremor, tachycardia/palpitations, hypokalemia, headache.',
+        ind: 'Acute reliever (asthma/COPD).' },
+      { id: 'lama', nameEn: 'LAMA', examples: 'Tiotropium (Spiriva, Triova®), Umeclidinium, Glycopyrronium',
+        moa: 'Block M3 muscarinic receptors in airways → prevent bronchoconstriction + reduce secretions. Tiotropium 24-hour action.',
+        ae: 'Dry mouth, urinary retention, exacerbate angle-closure glaucoma if powder touches eyes.',
+        ci: 'Atropine hypersensitivity. Caution in narrow-angle glaucoma, BPH/retention, CrCl ≤60.',
+        ind: 'COPD maintenance (reduces exacerbations). Add-on in severe asthma. NOT for acute.',
+        pearl: 'Triova® capsule DO NOT SWALLOW — insert in HandiHaler-type device, pierce, inhale FAST and DEEP, hold 5–10 s. Once daily.' },
+      { id: 'ics', nameEn: 'Inhaled corticosteroids (ICS)', examples: 'Beclomethasone (Beclazone), Budesonide (Pulmicort), Fluticasone (Flixotide)',
+        moa: 'Anti-inflammatory — ↓ cytokines, eosinophils, mucosal edema. Backbone of asthma.',
+        ae: 'Oral candidiasis (rinse mouth after inhalation), hoarseness, adrenal suppression at high doses.',
+        pearl: 'Use SPACER for children/poor coordination. Rinse mouth after every dose.' },
+      { id: 'ics-laba', nameEn: 'ICS/LABA', examples: 'Budesonide/Formoterol (Symbicort), Fluticasone/Salmeterol (Seretide)',
+        moa: 'Combined controller. GINA preferred reliever for mild asthma = low-dose ICS-Formoterol as needed (Symbicort SMART).',
+        pearl: 'New GINA: NEVER give SABA alone for asthma — always with ICS.' },
+      { id: 'h1', nameEn: 'H1 antihistamines', examples: '1st gen (sedating): Chlorpheniramine, Diphenhydramine. 2nd gen (non-sedating): Loratadine (Claritine), Desloratadine (Aerius, Iris®), Cetirizine (Zyrtec), Fexofenadine (Telfast)',
+        moa: 'Inverse agonists on H1 receptor → prevent histamine effect (itching, sneezing, rhinorrhea).',
+        ae: '1st gen: sedation, anticholinergic (dry mouth, retention, constipation). 2nd gen: minimal.',
+        pearl: 'Fexofenadine: 180 mg once daily or 60 mg twice. 1st gen every 4–6 h. Loratadine = safe in HTN (vs Clarinase with pseudoephedrine).' }
+    ],
+    mcq: [
+      { q: 'A COPD patient starting Triova® (tiotropium capsules) — key counseling point?', c: ['DO NOT swallow capsule — insert in device, pierce, inhale fast and deep', 'Swallow with water', 'Chew slowly', 'Use for acute attacks'], a: 0, exp: 'Tiotropium powder capsules go INSIDE the HandiHaler-type device. Pierce the capsule, then inhale deeply (hear rattle), hold 5–10 s. For maintenance, NOT acute attacks (use Ventolin for those).' },
+      { q: 'A child with allergic rhinitis — best choice?', c: ['Desloratadine syrup (Iris®) + saline nasal irrigation', 'Diphenhydramine', 'Pseudoephedrine', 'Oral steroid'], a: 0, exp: 'Iris® = non-sedating, OTC, safe for children (age-based dosing). First-line add saline nasal spray + avoidance. Intranasal steroid (fluticasone) if moderate-severe.' },
+      { q: 'Hypertensive patient with allergic rhinitis — which combination to AVOID?', c: ['Loratadine + Pseudoephedrine (Clarinase)', 'Loratadine alone', 'Desloratadine', 'Saline nasal spray'], a: 0, exp: 'Pseudoephedrine (α-agonist) raises BP and HR. Use antihistamine alone. Loratadine itself is safe in HTN.' }
+    ]
+  },
+  {
+    id: 'nsaids', num: 7, ico: '💊', titleEn: 'NSAIDs · Gout · Migraine · Osteoporosis', titleAr: 'المسكنات والالتهاب',
+    products: ['orziban'],
+    classes: [
+      { id: 'nsaid', nameEn: 'NSAIDs', examples: 'Aspirin (salicylate, irreversible); Ibuprofen (Brufen), Naproxen (Naprox) — propionic; Diclofenac (Voltaren) — acetic; Meloxicam (Mobic/Oximal) — oxicam, preferential COX-2; Celecoxib (Celebrex), Etoricoxib (Arcoxia) — selective COX-2',
+        moa: 'Inhibit COX enzyme (converts arachidonic acid → prostaglandins = pain/fever/inflammation + thromboxane A2). COX-1 = constitutive (gastric protection, platelets). COX-2 = inducible (inflammation).',
+        ae: 'GI ulcer/bleeding, renal (AKI, ↑ BP, hyperkalemia), CV thrombotic (esp. selective COX-2), bronchospasm (AERD), bleeding (aspirin irreversible).',
+        ci: 'Active PUD, severe renal/hepatic, severe HF, bleeding, pregnancy >20 wk (ductus arteriosus, oligohydramnios). Ibuprofen avoided in 3rd trimester — Paracetamol is the choice.',
+        pearl: 'Max doses: Paracetamol 500 mg–1 g every 4–6 h, MAX 4 g/day adult (3 g if liver risk). Ibuprofen OTC 1.2 g/day, Rx 2.4 (3.2 g).' },
+      { id: 'triptan', nameEn: 'Triptans', examples: 'Sumatriptan (Imigran), Rizatriptan (Maxalt, Orziban® ODT)',
+        moa: '5-HT 1B/1D agonists → vasoconstriction of dilated cranial vessels + inhibit CGRP release.',
+        ae: 'Chest tightness, dizziness, tingling.',
+        ci: 'IHD, stroke/TIA, PVD, uncontrolled HTN, hemiplegic/basilar migraine, within 24 h of ergotamine or another triptan, with MAOIs.',
+        pearl: 'Orziban® ODT dissolves on tongue without water — useful with nausea. 10 mg at onset, repeat after 2 h (MAX 20 mg/24 h; 5 mg max if on propranolol).' },
+      { id: 'gout', nameEn: 'Gout drugs', examples: 'Acute: Colchicine (Colmediten), NSAIDs (indomethacin, naproxen, etoricoxib, celecoxib), steroids. Chronic (urate-lowering): Allopurinol (Zyloric), Febuxostat',
+        moa: 'Colchicine: inhibits microtubules → prevents neutrophil migration. Allopurinol/Febuxostat: xanthine oxidase inhibitors → ↓ uric acid.',
+        pearl: 'DON\'T start allopurinol during acute attack (but don\'t stop if already on). Avoid aspirin. Allopurinol: Rash → SJS/TEN (HLA-B*5801), interaction with azathioprine.' },
+      { id: 'bisph', nameEn: 'Bisphosphonates (osteoporosis)', examples: 'Alendronate (Fosamax) 70 mg weekly, Ibandronate monthly, Risedronate',
+        moa: 'Adsorb to hydroxyapatite in bone → ingested by osteoclasts → inhibit farnesyl pyrophosphate synthase → osteoclast apoptosis → ↓ bone resorption.',
+        counseling: 'Fosamax = Alendronate. Take morning on empty stomach with FULL glass of plain water (200 ml), SIT or STAND upright 30 min, NO food/drink/calcium/milk/juice/other drugs for 30 min (poor absorption + esophagitis risk). Good time for dental care first (osteonecrosis of jaw).',
+        ci: 'Esophageal stricture, hypocalcemia, CrCl <35, inability to sit 30 min.' }
+    ],
+    mcq: [
+      { q: 'A pregnant patient in 3rd trimester with back pain — safest analgesic?', c: ['Paracetamol', 'Ibuprofen', 'Diclofenac', 'Naproxen'], a: 0, exp: 'NSAIDs contraindicated after week 20 — risk of oligohydramnios, premature ductus closure, prolonged labor. Paracetamol is the choice.' },
+      { q: 'A migraine patient on propranolol asks about Orziban® (rizatriptan) — max dose?', c: ['5 mg, max 20 mg/24 h', '10 mg, max 30 mg/24 h', '20 mg at once', '10 mg every hour'], a: 0, exp: 'Propranolol raises rizatriptan levels → reduce to 5 mg per dose. Can repeat after 2 h, max 20 mg/24 h.' },
+      { q: 'How should Fosamax (alendronate) be taken?', c: ['Morning on empty stomach, full glass of plain water, sit upright 30 min, no food/calcium/other drugs for 30 min', 'With food to reduce GI upset', 'At bedtime with milk', 'Any time, with juice'], a: 0, exp: 'Very poor absorption (calcium/food reduces it) + esophagitis risk → strict protocol. Check for CI before starting (esophagitis, CrCl <35, hypocalcemia, unable to sit).' }
+    ]
+  },
+  {
+    id: 'abx', num: 8, ico: '🦠', titleEn: 'Antibiotics', titleAr: 'المضادات الحيوية',
+    disease: 'G+ (thick peptidoglycan → purple on Gram stain): Staph, Strep, Enterococcus, Clostridium, Listeria. G- (thin + outer membrane → pink): E. coli, Klebsiella, Pseudomonas, H. influenzae, Neisseria. Atypical (no cell wall, don\'t Gram stain): Mycoplasma, Chlamydia, Legionella → need Macrolides/Tetracyclines/Fluoroquinolones.',
+    products: ['cifogru'],
+    classes: [
+      { id: 'pen', nameEn: 'Penicillins', examples: 'Amoxicillin (Amoxil), Amoxicillin/Clavulanate (Augmentin, Klavox), Flucloxacillin (MSSA), Piperacillin/Tazobactam (Tazocin)',
+        moa: 'β-lactam — bind PBPs (transpeptidases) → block peptidoglycan cross-linking → osmotic lysis. Bactericidal, time-dependent.',
+        ae: 'Hypersensitivity (rash → anaphylaxis), diarrhea, C. difficile, amoxicillin rash in EBV mononucleosis. Augmentin: cholestatic hepatitis (clavulanate).',
+        ci: 'Penicillin anaphylaxis (aztreonam is safe alternative).',
+        pearl: 'Augmentin = Amoxicillin + Clavulanic acid. Clavulanate protects amoxicillin from β-lactamase → broader coverage (H. influenzae, Moraxella, E. coli, anaerobes, MSSA). Doesn\'t cover: MRSA, Pseudomonas, atypicals. Chronic bronchitis, AOM, sinusitis, pyelonephritis, UTI, dental abscess. Suspension refrigerated 7 days. Dose: 156 BID (125/31.25 per 5ml), 228/457 BID (ES-600), 625 mg TID.' },
+      { id: 'ceph', nameEn: 'Cephalosporins', examples: '1st Cefalexin (Keflex), 2nd Cefuroxime (Zinnat), 3rd Ceftriaxone (Rocephin), Cefixime (Suprax), 4th Cefepime (Maxipime), 5th Ceftaroline (Zinforo)',
+        moa: 'Same as penicillins (β-lactam, PBP inhibition). As generation increases: G- coverage ↑, G+ ↓ (until 4th/5th), CNS penetration ↑ at 3rd.',
+        pearl: 'Ceftriaxone (3rd) — once daily IM/IV, meningitis, gonorrhea, biliary sludge, NEVER mix with Ca IV in neonates. Cefepime (4th) — covers Pseudomonas. Ceftaroline (5th) — covers MRSA.' },
+      { id: 'fq', nameEn: 'Fluoroquinolones', examples: 'Ciprofloxacin (Ciprobay, Cifogru® IV), Levofloxacin (Tavanic), Moxifloxacin (Avelox)',
+        moa: 'Inhibit DNA gyrase (topo II, mainly G-) and topo IV (mainly G+) → DNA breaks. Bactericidal, concentration-dependent.',
+        ae: 'Tendinitis/tendon rupture (↑ elderly, steroids), QT, CNS (seizures, confusion), peripheral neuropathy, aortic aneurysm, dysglycemia, photosensitivity. Chelation with antacids/Ca/Fe/dairy.',
+        ci: '<18 y (except complicated UTI/pyelonephritis, inhalational anthrax, cystic fibrosis exacerbations, pregnancy/lactation), history of FQ tendon disorder, myasthenia gravis, QT prolongation.',
+        pearl: 'Cifogru® (Ciprofloxacin IV) = best FQ for Pseudomonas. Uses: nosocomial, complicated UTI/pyelonephritis, intra-abdominal (+ metronidazole), bone/joint, inhalational anthrax, febrile neutropenia. Raises theophylline, interacts with tizanidine, monitor glucose in diabetics.' },
+      { id: 'macro', nameEn: 'Macrolides', examples: 'Erythromycin, Clarithromycin (Klacid), Azithromycin (Zithromax)',
+        moa: 'Bind 50S (23S rRNA) → block translocation. Bacteriostatic.',
+        ae: 'GI (erythromycin = motilin agonist), QT prolongation, hepatotoxicity, many interactions (clarithro/erythro CYP3A4). Azithromycin minimal interactions.',
+        pearl: 'Azithromycin 500 then 250 × 3–5 days once daily — long half-life, high tissue concentration. Covers G+, atypicals (Mycoplasma, Chlamydia, Legionella), H. flu, Moraxella, pharyngitis (penicillin allergy), CAP, otitis, chlamydia single 1 g, Traveler\'s diarrhea.' },
+      { id: 'tetra', nameEn: 'Tetracyclines', examples: 'Doxycycline (Vibramycin), Minocycline (Minocin), Tetracycline',
+        moa: 'Bind 30S → block aminoacyl-tRNA. Bacteriostatic.',
+        ae: 'Teeth discoloration + bone deposition (<8 y, pregnancy), photosensitivity, esophagitis (take upright with water), chelation with Ca/Mg/Al/Fe/milk.',
+        ci: 'Children <8 y, pregnancy, breastfeeding.' },
+      { id: 'metro', nameEn: 'Metronidazole', examples: 'Flagyl',
+        moa: 'Prodrug reduced in anaerobic cells → free radicals damage DNA.',
+        ae: 'Metallic taste, disulfiram-like reaction with alcohol (avoid 48 h after; tinidazole 72 h), dark urine, neuropathy, ↑ warfarin effect.',
+        ind: 'Anaerobes, C. difficile (mild), H. pylori, giardia, amoeba, trichomonas.' },
+      { id: 'vanco', nameEn: 'Vancomycin', examples: 'Vancomycin',
+        moa: 'Glycopeptide — binds D-Ala-D-Ala of peptidoglycan precursor → blocks transglycosylation. Too big for G- outer membrane → G+ ONLY. Needs TDM.',
+        ae: 'Vancomycin flushing (Red man) syndrome (infuse over ≥60 min), nephrotoxicity, ototoxicity.',
+        ind: 'MRSA, MRSE, ampicillin-resistant Enterococcus, febrile neutropenia, meningitis (MRSA), oral for C. difficile (not absorbed systemically).' }
+    ],
+    mcq: [
+      { q: 'A patient refuses a prescription and wants antibiotics for simple cough — what do you do?', c: ['Politely explain SFDA regulations prohibit OTC antibiotics; most respiratory infections are viral; antibiotic won\'t help and causes resistance/side effects; give saline, paracetamol, rest; refer if red flags (fever >10 days, dyspnea)', 'Give amoxicillin as a favor', 'Give placebo', 'Just refuse without explaining'], a: 0, exp: 'SFDA/MOH rules prohibit antibiotic dispensing without prescription. Educate: viral cause, 1-week rule, red flags. Same principle for all Rx medicines.' },
+      { q: 'Augmentin covers all EXCEPT:', c: ['MRSA, Pseudomonas, atypicals (Mycoplasma)', 'Streptococci', 'H. influenzae', 'Anaerobes'], a: 0, exp: 'Augmentin = Amoxicillin + Clavulanate → broad G+, G-, anaerobes, MSSA. Doesn\'t cover MRSA (need vancomycin/linezolid), Pseudomonas (need Pip/Tazo, ciprofloxacin, cefepime), or atypicals (need macrolides/tetracyclines).' },
+      { q: 'A 12-year-old with uncomplicated cystitis — can you use Ciprofloxacin?', c: ['Yes, complicated UTI/pyelonephritis is an exception to the <18 y rule, but for uncomplicated use Nitrofurantoin/Fosfomycin instead', 'No, never under 18', 'Yes, as first-line always', 'Only IV'], a: 0, exp: 'FQs normally avoided <18 y (arthropathy signal). Exceptions: complicated UTI/pyelonephritis, cystic fibrosis exacerbations, inhalational anthrax. For uncomplicated cystitis in child, use amoxicillin or nitrofurantoin.' }
+    ]
+  },
+  {
+    id: 'antifung', num: 9, ico: '🍄', titleEn: 'Antifungals · Antivirals · Anthelmintics', titleAr: 'الفطريات والفيروسات والديدان',
+    products: ['cangin'],
+    classes: [
+      { id: 'azole', nameEn: 'Azoles', examples: 'Topical imidazoles: Clotrimazole (Canesten), Miconazole (Daktarin), Ketoconazole (Nizoral). Systemic triazoles: Fluconazole (Diflucan), Itraconazole (Sporanox), Voriconazole (VFend)',
+        moa: 'Inhibit 14α-demethylase (CYP51) → ↓ ergosterol in fungal membrane. Fungistatic mostly.',
+        ae: 'GI, ↑ LFT, QT (fluconazole/itraconazole), interactions (warfarin, statins, sulfonylureas). Itraconazole: negative inotrope.',
+        ci: 'Pregnancy (oral azoles), itraconazole in HF, with simvastatin/pimozide.' },
+      { id: 'echino', nameEn: 'Echinocandins', examples: 'Caspofungin (Cangin®, Cancidas), Micafungin',
+        moa: 'Inhibit β-(1,3)-D-glucan synthase → cell wall defect (unique to fungi → low human toxicity).',
+        ae: 'Infusion reactions, LFT, hypokalemia, phlebitis.',
+        pearl: 'Cangin® = Caspofungin — loading 70 mg day 1 then 50 mg/day (70 mg if >80 kg or enzyme inducers). IV 1 h, not with glucose. First-line candidemia/invasive candidiasis, salvage aspergillosis, febrile neutropenia. Covers fluconazole-resistant Candida (glabrata/krusei).' },
+      { id: 'antiviral', nameEn: 'Antivirals', examples: 'Acyclovir (Zovirax), Oseltamivir (Tamiflu)',
+        moa: 'Acyclovir: guanosine analogue activated by viral thymidine kinase → inhibits viral DNA polymerase. HSV, VZV. Oseltamivir: neuraminidase inhibitor, influenza A/B.',
+        counseling: 'Acyclovir cream 5×/day at first tingle. Oseltamivir start within 48 h of symptoms.' }
+    ],
+    mcq: [
+      { q: 'A neutropenic ICU patient has candidemia resistant to fluconazole — best choice?', c: ['Caspofungin (Cangin®) 70 mg loading then 50 mg/day', 'Higher-dose fluconazole', 'Amphotericin B', 'Nystatin'], a: 0, exp: 'Echinocandins = first-line for candidemia/invasive candidiasis and work against fluconazole-resistant species (C. glabrata, C. krusei). Low renal toxicity vs amphotericin.' }
+    ]
+  },
+  {
+    id: 'cns', num: 10, ico: '🧠', titleEn: 'CNS — Antidepressants, AEDs, Parkinson, ADHD', titleAr: 'الجهاز العصبي',
+    products: ['seizet', 'antagra', 'kepam', 'ralzyo', 'axepta', 'modzal'],
+    classes: [
+      { id: 'ssri', nameEn: 'SSRIs', examples: 'Fluoxetine (Prozac), Sertraline (Zoloft), Citalopram (Cipram), Escitalopram (Cipralex), Paroxetine (Seroxat)',
+        moa: 'Inhibit SERT → ↑ serotonin in synapse. Clinical improvement 2–4 weeks (receptor down-regulation).',
+        ae: 'Nausea, anxiety initially, sexual dysfunction (delayed ejaculation), hyponatremia (elderly), bleeding (with NSAIDs), serotonin syndrome (with MAOIs, tramadol, linezolid), discontinuation syndrome (paroxetine), QT (citalopram max 40 mg; 20 mg if >65), suicidal thoughts <25 y.',
+        ci: 'MAOIs (14 days gap, 5 weeks for fluoxetine), tramadol, linezolid.',
+        ind: 'Depression, GAD, panic, OCD (clomipramine), PTSD (fluvoxamine), bulimia (fluoxetine). Off-label: premature ejaculation (dapoxetine on-label), hot flashes, PMDD.' },
+      { id: 'aed-na', nameEn: 'Na-channel AEDs', examples: 'Phenytoin (Epanutin), Carbamazepine (Tegretol), Oxcarbazepine (Trileptal), Lamotrigine (Lamictal, Seizet®)',
+        moa: 'Block voltage-gated Na⁺ channels in neurons.',
+        ae: 'Phenytoin: gingival hyperplasia, hirsutism, nystagmus/ataxia, zero-order kinetics. Carbamazepine: SJS/TEN (HLA-B*1502), hyponatremia, auto-induction, enzyme inducer. Lamotrigine: rash → SJS (↑ with fast titration or with valproate) → slow titration.',
+        pearl: 'Seizet® (lamotrigine) = chewable/dispersible → good for children/swallowing difficulty. STRICT titration. Call doctor on skin rash in first 8 weeks.' },
+      { id: 'aed-sv2a', nameEn: 'SV2A modulators', examples: 'Levetiracetam (Keppra, Antagra®, Kepam® IV), Brivaracetam',
+        moa: 'Bind synaptic vesicle protein 2A → modulate neurotransmitter release.',
+        ae: 'Somnolence, behavioral changes (irritability, aggression, depression) → counsel patient.',
+        pearl: 'Antagra®/Kepam® popular because: broad spectrum, almost no interactions (not CYP), IV with same dose as oral (1:1), usually no TDM, relatively safe in pregnancy. Dose-adjust in renal impairment.' },
+      { id: 'mao-b', nameEn: 'MAO-B inhibitors (Parkinson)', examples: 'Selegiline, Rasagiline (Azilect, Ralzyo®), Safinamide',
+        moa: 'Irreversible inhibition of MAO-B → ↓ dopamine breakdown in brain → ↑ dopamine.',
+        ci: 'Other MAOIs, pethidine (forbidden), sympathomimetics, dextromethorphan. Caution with SSRI/SNRI/TCA (serotonin syndrome). Reduce to 0.5 mg with ciprofloxacin (CYP1A2).',
+        pearl: 'Ralzyo® 0.5/1 mg once daily, monotherapy early or adjunct with levodopa to reduce "off" time. No strict tyramine diet at usual doses.' },
+      { id: 'nri', nameEn: 'Non-stimulant NRI (ADHD)', examples: 'Atomoxetine (Strattera, Axepta®)',
+        moa: 'Selective NE reuptake inhibitor → ↑ NE and DA in prefrontal cortex. Non-stimulant → no abuse potential, not scheduled.',
+        ae: 'GI, orthostatic hypotension, ↑ HR/BP, boxed warning for suicidal thoughts in children, hepatotoxicity.',
+        pearl: 'Axepta® 10–60 mg caps — 24 h coverage, once daily. Capsule DO NOT open. Full effect needs weeks. Monitor mood, BP, HR, height/weight.' },
+      { id: 'bzd', nameEn: 'Benzodiazepines', examples: 'Diazepam (Valium), Alprazolam (Xanax), Lorazepam (Ativan), Midazolam (Modzal®)',
+        moa: 'Bind GABA-A → ↑ channel opening frequency → Cl⁻ influx → neuronal inhibition.',
+        ae: 'Sedation, respiratory depression (with opioids!), dependence/withdrawal, falls in elderly. Antidote = Flumazenil.',
+        pearl: 'Modzal® (midazolam) IM/buccal/nasal when IV access difficult — status epilepticus, procedural sedation, premedication, ICU.' }
+    ],
+    mcq: [
+      { q: 'Why is Antagra®/Kepam® (levetiracetam) popular in hospital use?', c: ['Broad spectrum, almost no drug interactions, IV:oral 1:1 same dose, usually no TDM, relatively safe in pregnancy', 'Only works in focal seizures', 'Cheapest AED', 'Needs no renal adjustment'], a: 0, exp: 'Not metabolized by CYP → minimal interactions. IV form (Kepam®) at same dose as oral. Does need renal adjustment but no TDM needed usually.' },
+      { q: 'Ralzyo® (rasagiline) warning for a patient on ciprofloxacin?', c: ['Reduce rasagiline to 0.5 mg (ciprofloxacin inhibits CYP1A2 → ↑ rasagiline levels)', 'No interaction', 'Stop ciprofloxacin', 'Double rasagiline'], a: 0, exp: 'Ciprofloxacin inhibits CYP1A2 → reduce rasagiline to 0.5 mg. Also avoid other MAOIs, pethidine, sympathomimetics, dextromethorphan. Caution with SSRI/SNRI/TCA (serotonin syndrome).' },
+      { q: 'A pediatrician asks: Axepta® (atomoxetine) vs methylphenidate?', c: ['Axepta® non-stimulant, not scheduled, no abuse risk, 24-h coverage, helps anxiety/tics; but full effect needs weeks and less potent', 'Axepta® is stronger', 'Methylphenidate is non-stimulant', 'Both are the same class'], a: 0, exp: 'Axepta® is NRI, non-stimulant → no abuse potential, suitable for patients with tics/anxiety/substance abuse history. Full effect takes weeks vs immediate stimulant effect.' }
+    ]
+  },
+  {
+    id: 'cortico', num: 11, ico: '💉', titleEn: 'Corticosteroids', titleAr: 'الكورتيزونات',
+    classes: [
+      { id: 'steroid', nameEn: 'Corticosteroids', examples: 'Short: Hydrocortisone. Intermediate: Prednisolone, Methylprednisolone, Triamcinolone. Long: Dexamethasone, Betamethasone. Topical by potency: Hydrocortisone (mild) → Betnovate (potent) → Dermovate/Clobetasol (very potent).',
+        moa: 'Bind glucocorticoid receptor → translocate to nucleus → ↑ Annexin-1 (Lipocortin) → ↓ Phospholipase A2 → ↓ prostaglandins & leukotrienes. ↓ cytokines (IL-1, TNF), ↓ COX-2 → Anti-inflammatory + Immunosuppressive.',
+        ae: 'Systemic (Cushingoid): hyperglycemia, HTN, hypokalemia, fluid retention, osteoporosis, peptic ulcer (with NSAIDs), cataract/glaucoma, infection, insomnia/mood changes, myopathy, Moon face, delayed growth in children. Adrenal suppression → TAPER if >3 weeks. Topical: skin atrophy, striae, telangiectasia, acne. Inhaled: oral thrush, dysphonia.',
+        ci: 'Systemic fungal infection, live vaccines with immunosuppressive doses. Caution: diabetes, HTN, PUD, osteoporosis, glaucoma, TB, untreated psychiatric.',
+        counseling: 'Betamethasone/Dexamethasone: take WITH food in the morning.' }
+    ],
+    mcq: [
+      { q: 'A patient on long-term oral prednisolone wants to stop — what do you advise?', c: ['Taper gradually (do NOT stop abruptly if >3 weeks — adrenal suppression)', 'Stop immediately', 'Halve the dose today', 'Switch to inhaled'], a: 0, exp: 'HPA axis suppression → adrenal crisis if stopped suddenly. Taper 10% weekly or per physician. Educate on sick-day rules.' }
+    ]
+  },
+  {
+    id: 'derm', num: 12, ico: '✨', titleEn: 'Dermatology — Acne, Hair, Wounds', titleAr: 'الجلدية وحب الشباب',
+    classes: [
+      { id: 'acne', nameEn: 'Acne treatment ladder', examples: 'Mild: topical retinoid (adapalene, tretinoin) ± BPO. Mild–moderate inflammatory: BPO + topical antibiotic (clindamycin — always with BPO). Moderate–severe: oral doxycycline/minocycline ≤3 mo + topical. Severe/scarring/failed: Isotretinoin (Roaccutane).',
+        pearl: 'Isotretinoin: Vit A derivative — ↓ sebum, ↓ keratinization, ↓ Cutibacterium acnes, anti-inflammatory. SE: severe dryness (cheilitis, nasal, eye), ↑ LFT, ↑ TG/Chol, photosensitivity, muscle/joint pain, mood changes. TERATOGENIC → Pregnancy Prevention Programme (2 contraceptives, monthly pregnancy test, no Vit A supplements, no lip/laser/wax).' },
+      { id: 'minox', nameEn: 'Minoxidil (hair)', examples: 'Minoxidil 2%/5% topical',
+        moa: 'K⁺-channel opener → ↑ scalp vasodilation, prolong anagen phase.',
+        counseling: '5% for men + severe cases, 2% for women. Propylene glycol-free 5% available (less irritation). Starts 4–6 months, temporary shedding initially, effect lost on stopping. Finasteride 1 mg oral — men only.' },
+      { id: 'sun', nameEn: 'Sunscreens & Emollients', examples: 'Avene 50, Cosmo sun 50, SPF ≥30 broad-spectrum UVA/UVB. Emollients: Avalon, Oilatum, Nutraderm',
+        counseling: 'Reapply every 2 h, after swim/sweat. Emollients 2×/day for dry skin/eczema.' }
+    ],
+    mcq: [
+      { q: 'A female patient asks about Roaccutane (isotretinoin) — key counseling?', c: ['Teratogenic — Pregnancy Prevention Programme (2 contraceptives + monthly test), dryness (lip balm — no Vit E/petrolatum), avoid sun/wax/laser, no Vit A supplements, monthly LFT/lipids', 'Safe in pregnancy', 'No contraception needed', 'Take with milk'], a: 0, exp: 'Severely teratogenic → mandatory PPP. Severe dryness → lip balm, artificial tears, saline nasal. Avoid wax/laser (skin fragile). Monitor labs monthly.' }
+    ]
+  },
+  {
+    id: 'mens', num: 13, ico: '👤', titleEn: 'Men\'s & Women\'s Health · Weight · Smoking · Storage', titleAr: 'صحة الرجل والمرأة',
+    classes: [
+      { id: 'pde5', nameEn: 'PDE5 inhibitors', examples: 'Sildenafil (Viagra), Tadalafil (Cialis), Vardenafil (Levitra)',
+        moa: 'Inhibit PDE5 → prevent cGMP breakdown → smooth muscle relaxation in corpus cavernosum → blood flow. REQUIRES sexual stimulation.',
+        ae: 'Headache, flushing, nasal congestion, dyspepsia, blue-tinged vision (PDE6, sildenafil), priapism >4 h = emergency, NAION.',
+        ci: 'Nitrates in any form (isosorbide, nitroglycerin, riociguat — absolute, fatal hypotension), recent MI/stroke, severe hypotension, unstable angina; caution with α-blockers.',
+        pearl: 'Tadalafil = 36 h; daily 5 mg also for BPH. Sildenafil = 4 h, fatty meal delays.' },
+      { id: 'coc', nameEn: 'Combined oral contraceptives', examples: 'Gynera = Gestodene + Ethinylestradiol. Yasmin/Yaz = Drospirenone + EE (anti-androgenic). Diane-35 = Cyproterone (acne/hirsutism).',
+        moa: '① Estrogen inhibits FSH → prevents follicle growth, Progestin inhibits LH surge → prevents ovulation. ② Progestin → negative feedback on hypothalamus/pituitary. ③ Progestin thickens cervical mucus + thins endometrium.',
+        ae: 'Nausea, breast tenderness, breakthrough bleeding, headache, mood change, ↑ BP, VTE (higher with gestodene/desogestrel/drospirenone vs levonorgestrel).',
+        ci: 'Smoker ≥35 y, Migraine with aura, HTN ≥160/100, VTE/thrombophilia history, Stroke/IHD, breast cancer, severe liver disease, first 6 wk postpartum if breastfeeding.' },
+      { id: 'obesity', nameEn: 'Obesity drugs', examples: 'Orlistat (Xenical 120 mg Rx, Alli 60 mg OTC), GLP-1 RA: Semaglutide (Wegovy), Liraglutide (Saxenda), Tirzepatide (Mounjaro). Sibutramine WITHDRAWN 2010.',
+        moa: 'Orlistat: inhibits gastric & pancreatic lipase in intestine → ~30% of meal fat not absorbed.',
+        ae: 'Steatorrhea, oily spotting, fecal urgency, flatus with discharge (↑ with fatty meals), ↓ absorption of fat-soluble vitamins (A,D,E,K) → multivitamin at bedtime. Reduces absorption of levothyroxine, cyclosporine, amiodarone.',
+        ci: 'Chronic malabsorption, cholestasis, pregnancy & breastfeeding.' },
+      { id: 'smoke', nameEn: 'Smoking cessation', examples: 'NRT (patches, gum, lozenges), Varenicline (Champix) — α4β2 partial agonist, Bupropion (Zyban)',
+        pearl: 'Varenicline: days 1–3: 0.5 mg daily · days 4–7: 0.5 mg BID · from day 8: 1 mg BID × 11 weeks. Quit date between day 8 and 35. Take after meal with glass of water. SE: nausea, vivid dreams, insomnia, headache, mood monitoring.' },
+      { id: 'storage', nameEn: 'Pharmacy storage', examples: 'Refrigerate 2–8°C: Insulin (unopened; in-use pen at room 25–30°C 4–6 weeks; never freeze), Oxytocin, Methylergometrine, Vaccines (Hep B, Rabies, anti-D, Albumin), Calcitonin, hCG, Botox, Latanoprost/Travoprost eye drops unopened (room temp 4 weeks after opening), Biologics/GLP-1 pens (Humira, Ozempic), Augmentin suspension after reconstitution (7 days), Heparin/Clexane below 25°C.',
+        pearl: 'Pharmacy layout: by therapeutic class → alphabetical within class → separate Rx from OTC, refrigerated in locked fridge, controlled drugs in locked cabinet. FEFO (First Expiry First Out). Separate look-alike/sound-alike.' }
+    ],
+    mcq: [
+      { q: 'A PDE5 patient asks if he can take his nitroglycerin spray — what do you say?', c: ['ABSOLUTE contraindication — fatal hypotension. Any form of nitrate (isosorbide, nitroglycerin, riociguat) must not be combined. Refer to physician for alternative.', 'Safe with 24 h gap', 'Only if low dose', 'Can take together'], a: 0, exp: 'Nitrates + PDE5i → massive cGMP accumulation → severe fatal hypotension. Absolute contraindication regardless of form, dose or spacing.' },
+      { q: 'How does Orlistat work?', c: ['Inhibits gastric and pancreatic lipase → ~30% of meal fat not absorbed', 'Suppresses appetite centrally', 'Increases metabolism', 'Blocks carbohydrate absorption'], a: 0, exp: 'Peripheral action in intestine. SE proportional to fat intake: steatorrhea, oily spotting, urgency. Give multivitamin at bedtime (↓ A,D,E,K absorption).' }
+    ]
+  }
+];
+
+/* ===== BRAND → GENERIC INDEX (for match & lookup) ===== */
+MSPQ.brands = {
+  A: [['Actos','Pioglitazone'],['Adol','Paracetamol'],['Aldactone','Spironolactone'],['Aldomet','Methyldopa'],['Amaryl','Glimepiride'],['Amoxil','Amoxicillin'],['Anafranil','Clomipramine'],['Atacand','Candesartan'],['Ativan','Lorazepam'],['Augmentin','Amoxicillin/Clavulanate'],['Azilect','Rasagiline']],
+  B: [['Bactrim','Co-trimoxazole'],['Betixim','Cefixime'],['Betnovate','Betamethasone valerate'],['Biltricide','Praziquantel'],['Biodroxil','Cefadroxil'],['Biscor','Bisoprolol'],['Brufen','Ibuprofen'],['Buscopan','Hyoscine butylbromide'],['Buspar','Buspirone']],
+  C: [['Canesten','Clotrimazole'],['Capoten','Captopril'],['Cataflam','Diclofenac K'],['Cipram','Citalopram'],['Cipralex','Escitalopram'],['Ciprobay','Ciprofloxacin'],['Clexane','Enoxaparin'],['Clomid','Clomiphene'],['Concor','Bisoprolol'],['Cozaar','Losartan'],['Crestor','Rosuvastatin']],
+  D: [['Daktarin','Miconazole'],['Dalacin','Clindamycin'],['Daonil','Glibenclamide'],['Depakine','Valproate'],['Dermovate','Clobetasol'],['Diamicron','Gliclazide'],['Diflucan','Fluconazole'],['Diovan','Valsartan'],['Dulcolax','Bisacodyl'],['Duphalac','Lactulose'],['Duspatalin','Mebeverine']],
+  E: [['Ebixa','Memantine'],['Elocom','Mometasone'],['Enapril','Enalapril'],['Epanutin','Phenytoin'],['Esidrex','HCTZ'],['Exelon','Rivastigmine']],
+  F: [['Fasigyn','Tinidazole'],['Fevadol','Paracetamol'],['Flagyl','Metronidazole'],['Flozac','Fluoxetine'],['Fluanxol','Flupentixol'],['Fosamax','Alendronate']],
+  G: [['Galvus','Vildagliptin'],['Gaviscon','Alginate'],['Gentamicin','Gentamicin'],['Glucophage','Metformin'],['Glucovance','Glibenclamide/Metformin']],
+  H: [['Haldol','Haloperidol'],['Humalog','Lispro'],['Humulin N','NPH insulin'],['Hyalgan','Hyaluronic acid']],
+  I: [['Imigran','Sumatriptan'],['Imodium','Loperamide'],['Imuran','Azathioprine'],['Inderal','Propranolol'],['Indocid','Indomethacin'],['Isoptin','Verapamil'],['Isobide','Isosorbide dinitrate'],['Itrazole','Itraconazole']],
+  J: [['Jardiance','Empagliflozin'],['Januvia','Sitagliptin'],['Juspirin 81','Aspirin']],
+  K: [['Kafosed','Dextromethorphan'],['Keflex','Cefalexin'],['Kenacort','Triamcinolone'],['Keppra','Levetiracetam'],['Klacid','Clarithromycin'],['Klavox','Amoxi-Clav']],
+  L: [['Lamictal','Lamotrigine'],['Lamisil','Terbinafine'],['Lanoxin','Digoxin'],['Lantus','Insulin glargine'],['Levitra','Vardenafil'],['Lipitor','Atorvastatin'],['Losec','Omeprazole'],['Lyrica','Pregabalin']],
+  M: [['Magnacef','Cefixime'],['Maxipime','Cefepime'],['Meronem','Meropenem'],['Microlut','Levonorgestrel (POP)'],['Mobic','Meloxicam'],['Motilium','Domperidone'],['Mucosolvan','Ambroxol']],
+  N: [['Naprox','Naproxen'],['Natrilix','Indapamide'],['Nexium','Esomeprazole'],['Neurontin','Gabapentin'],['Nizoral','Ketoconazole'],['Noroxin','Norfloxacin'],['Norvasc','Amlodipine'],['NovoNorm','Repaglinide']],
+  O: [['Olmetec','Olmesartan'],['Omnicef','Cefdinir'],['Otrivin','Xylometazoline'],['Oximal','Meloxicam']],
+  P: [['Panadol','Paracetamol'],['Parlodel','Bromocriptine'],['Plavix','Clopidogrel'],['Primperan','Metoclopramide'],['Prospan','Ivy leaf']],
+  Q: [['Questran','Cholestyramine'],['Quibron-T','Theophylline'],['Quick Slim','Orlistat']],
+  R: [['Rabezole','Rabeprazole'],['Ramlac','Lactulose'],['Remeron','Mirtazapine'],['Reminyl','Galantamine'],['Renitec','Enalapril'],['Resyl','Guaifenesin'],['Rivotril','Clonazepam'],['Rocephin','Ceftriaxone'],['Rofenac','Diclofenac Na']],
+  S: [['Sabril','Vigabatrin'],['Septrin','Co-trimoxazole'],['Seroxat','Paroxetine'],['Simcor','Simvastatin'],['Singulair','Montelukast'],['Stugeron','Cinnarizine'],['Suprax','Cefixime']],
+  T: [['Tabiclor','Cefaclor'],['Tanatril','Imidapril'],['Tavanic','Levofloxacin'],['Tegretol','Carbamazepine'],['Telfast','Fexofenadine'],['Topamax','Topiramate']],
+  U: [['Ultracef','Cefadroxil'],['Unasyn','Ampicillin/Sulbactam'],['Unidox','Doxycycline'],['Uralyt-U','K-Na citrate']],
+  V: [['Valium','Diazepam'],['Ventolin','Salbutamol'],['Vermox','Mebendazole'],['Viagra','Sildenafil'],['Voltaren','Diclofenac']],
+  X: [['Xanax','Alprazolam'],['Xatral','Alfuzosin'],['Xefo','Lornoxicam'],['Xolair','Omalizumab'],['Xylocaine','Lidocaine'],['Xyzal','Levocetirizine']],
+  Y: [['Yasmin','Drospirenone/EE']],
+  Z: [['Zantac','Ranitidine (withdrawn 2020)'],['Zestril','Lisinopril'],['Zinnat','Cefuroxime'],['Zithromax','Azithromycin'],['Zovirax','Acyclovir'],['Zyloric','Allopurinol'],['Zyrtec','Cetirizine']],
+  MS: [['Acloran Plus®','Candesartan + Amlodipine + HCTZ'],['Antagra®','Levetiracetam tab'],['Axepta®','Atomoxetine'],['Cangin®','Caspofungin'],['Cifogru®','Ciprofloxacin IV'],['Co-Anginet®','Valsartan + HCTZ'],['Glytix®','Sitagliptin'],['Iris®','Desloratadine syrup'],['Kepam®','Levetiracetam IV'],['Modzal®','Midazolam inj'],['Obsol®','Bisoprolol'],['Orziban®','Rizatriptan ODT'],['Ponizex®','Pantoprazole IV'],['Ralzyo®','Rasagiline'],['Ravildo®','Carvedilol'],['Seizet®','Lamotrigine'],['Senergy®','Amlodipine + Valsartan'],['Triova®','Tiotropium']]
+};
+
+/* ===== RAPID-FIRE Q&A BANK ===== */
+MSPQ.rapid = [
+  { q: 'Classes of antihypertensives with an example?', a: 'Diuretics (HCTZ), β-blockers (Bisoprolol — Obsol®), ACEi (Enalapril), ARBs (Valsartan — Senergy®), CCBs (Amlodipine), α2-agonists (Methyldopa), Vasodilators (Hydralazine), α1-blockers (Doxazosin). Combos: Co-Anginet®, Acloran Plus®.' },
+  { q: 'Why does ACEi cause dry cough?', a: 'ACE = Kininase II. Blocking it accumulates bradykinin and substance P in lungs → stimulates prostaglandins → dry non-productive cough. Fix: switch to ARB.' },
+  { q: 'Selective vs non-selective β-blockers?', a: 'Non-selective (Propranolol) blocks β1+β2 → bronchospasm → avoid in asthma. β1-selective (Bisoprolol — Obsol®, Atenolol, Metoprolol). Mixed α+β (Carvedilol — Ravildo®, Labetalol).' },
+  { q: 'Classify NSAIDs with examples?', a: 'Non-selective (COX-1 + COX-2): Aspirin (irreversible), Ibuprofen (Brufen), Naproxen, Diclofenac (Voltaren/Cataflam), Mefenamic (Ponstan), Indomethacin. Preferential COX-2: Meloxicam (Mobic/Oximal). Selective COX-2: Celecoxib (Celebrex), Etoricoxib (Arcoxia). Not NSAID: Paracetamol.' },
+  { q: 'ADRs and contraindications of NSAIDs?', a: 'GI ulcer/bleeding, renal, CV. CI: active PUD, severe HF/renal, aspirin-sensitive asthma, bleeding, pregnancy ≥20 wk, IHD/stroke (for COX-2).' },
+  { q: 'Ibuprofen in pregnancy?', a: 'No — especially after week 20 and third trimester (oligohydramnios, premature ductus closure). Paracetamol is the alternative.' },
+  { q: 'Maximum doses of Paracetamol/Ibuprofen?', a: 'Paracetamol: adult 4 g/day (3 g if liver risk). Children 10–15 mg/kg/dose every 4–6 h, max 60–75 mg/kg/day. Ibuprofen: OTC 1.2 g/day, Rx max 2.4 g (3.2 g). Children 5–10 mg/kg/dose every 6–8 h, max 40 mg/kg/day.' },
+  { q: 'Active ingredient in Oximal and another COX-2?', a: 'Oximal = Meloxicam (preferential COX-2). Other selective COX-2: Celecoxib (Celebrex), Etoricoxib (Arcoxia).' },
+  { q: 'Allergic rhinitis symptoms and treatment?', a: 'Sneezing, itchy nose/eyes, clear watery discharge, nasal congestion without fever. Tx: Avoidance + Saline + 2nd-gen antihistamine (Loratadine/Cetirizine, Iris® syrup) + Intranasal steroid.' },
+  { q: 'How to differentiate AR from Common Cold/Influenza?', a: 'AR: itchy, watery, no fever, as long as exposure. Cold: gradual, mild fever, 7–10 days. Flu: sudden, high fever, severe myalgia, 1–2 weeks fatigue.' },
+  { q: 'H1 blockers with examples per generation?', a: '1st gen (sedating): Chlorpheniramine, Diphenhydramine. 2nd gen: Loratadine, Desloratadine (Iris® syrup), Cetirizine, Fexofenadine.' },
+  { q: 'How often is a 2nd-gen antihistamine per day?', a: 'Once daily. Fexofenadine 180 mg OD or 60 mg BID. 1st gen every 4–6 h.' },
+  { q: 'Can I give Loratadine to a hypertensive patient?', a: 'Yes — the antihistamine itself is safe. Avoid pseudoephedrine-containing combinations like Clarinase (raises BP and HR).' },
+  { q: 'Duration of Otrivin (xylometazoline) and why?', a: 'Max 3–5 days to avoid rebound congestion (rhinitis medicamentosa) from α-receptor down-regulation.' },
+  { q: 'Chronic rhinitis — causes and treatment?', a: 'Allergic, vasomotor, drug-induced (chronic Otrivin), structural (deviated septum), nasal polyps, hormonal, infectious. Tx: intranasal steroid + saline + antihistamine + treat cause.' },
+  { q: 'IBS symptoms, antispasmodics, when to use?', a: 'Recurrent pain related to defecation + stool change + bloating. Mebeverine (Duspatalin/Colospa) 135 mg TID 20 min before meals. For IBS-C: fiber/PEG/linaclotide. For IBS-D: loperamide. Buscopan for acute colic.' },
+  { q: 'Scientific name and brand of Buscopan vs Mebeverine?', a: 'Buscopan = Hyoscine-N-butylbromide. Mebeverine = Duspatalin, Colospa.' },
+  { q: 'IBD — what is it and treatment?', a: 'Chronic autoimmune bowel inflammation (Crohn\'s & Ulcerative colitis). Bloody diarrhea in UC, weight loss, fever, anemia. Tx: 5-ASA (Mesalazine), steroids (for flares), immunomodulators (Azathioprine, Methotrexate), biologics (Infliximab, Adalimumab, Vedolizumab, JAK inhibitors), surgery.' },
+  { q: 'Types of Antispasmodics and Laxatives?', a: 'Antispasmodics: Antimuscarinic (Buscopan), Musculotropic (Mebeverine, Alverine). Laxatives: Bulk (Ispaghula), Osmotic (Lactulose/Macrogol), Stimulant (Bisacodyl), Softeners (Docusate, Paraffin).' },
+  { q: 'Diarrhea medicines?', a: 'ORS first, then Loperamide (not for children <12 or with bloody diarrhea), Racecadotril, Kaolin/Smecta, Zinc for children, Probiotics, antibiotic only if indicated.' },
+  { q: 'PPI examples?', a: 'Omeprazole (Losec), Esomeprazole (Nexium), Lansoprazole, Pantoprazole (Controloc, MS Pharma Ponizex® IV), Rabeprazole (Pariet).' },
+  { q: 'H2 blockers and their ADRs?', a: 'Famotidine (Pepcid), Nizatidine, Cimetidine (gynecomastia + CYP inhibition), Ranitidine (withdrawn 2020 NDMA).' },
+  { q: 'Tell me about β-lactams?', a: 'Penicillins, Cephalosporins, Carbapenems, Monobactams. Bind PBPs → cell wall lysis. Bactericidal. β-lactamase resistant → Augmentin, etc.' },
+  { q: 'Augmentin components and how often?', a: 'Amoxicillin + Clavulanic acid. 156 mg/5 ml TID (125/31.25), 228/457 mg/5 ml BID. Tablets 625 mg TID or 1 g BID.' },
+  { q: 'Ciprofloxacin from what age?', a: 'Normally ≥18 y (arthropathy risk). Exceptions with specialist: complicated UTI/pyelonephritis (1–17 y), cystic fibrosis exacerbations, inhalational anthrax. Not for simple infections if alternative exists.' },
+  { q: 'Classification of insulin?', a: 'Rapid (Aspart, Lispro, Glulisine), Short (Regular), Intermediate (NPH), Long (Glargine, Detemir), Ultra-long (Degludec), Premixed.' },
+  { q: 'Other diabetes drugs in pharmacy?', a: 'SU (Glimepiride – Amaryl, Gliclazide – Diamicron), DPP-4i (Sitagliptin – Glytix®/Januvia, Vildagliptin – Galvus), TZD (Pioglitazone – Actos), Meglitinides (Repaglinide), SGLT2i (Dapa – Forxiga, Empa – Jardiance), α-glucosidase inhibitor (Acarbose), Injectable GLP-1 RA (Ozempic, Trulicity, Victoza), Insulins.' },
+  { q: 'Other uses of Metformin?', a: 'PCOS (ovulation + fertility), Prediabetes, Gestational DM, weight gain from antipsychotics.' },
+  { q: 'How does Gynera work?', a: 'Gestodene + Ethinylestradiol — ① Estrogen ↓ FSH (no follicle growth) + Progestin ↓ LH surge (no ovulation). ② Progestin negative feedback on hypothalamus/pituitary. ③ Progestin thickens cervical mucus + thins endometrium.' },
+  { q: 'Fosamax — what is it and counseling?', a: 'Alendronate (bisphosphonate) for osteoporosis. Morning, empty stomach, full glass plain water, SIT upright 30 min, no food/calcium/milk/juice/other drugs for 30 min. CI: esophagitis, CrCl <35, hypocalcemia.' },
+  { q: 'Roaccutane — key counseling?', a: 'Isotretinoin — dry skin, teratogenic → Pregnancy Prevention Programme + monthly tests. Dryness: no Vit E/petrolatum lip balm, artificial tears, saline nasal, no sun/wax/laser, no Vit A supplements.' },
+  { q: 'Acne drugs?', a: 'Topical retinoid (Adapalene), BPO, clindamycin lotion (always with BPO), oral Doxycycline/Minocycline ≤3 mo, hormonal (COCs), Isotretinoin for severe/scarring.' },
+  { q: 'Joints — what drugs are available?', a: 'Glucosamine/Chondroitin (Joint Health, Glucosamine Plus, Joint Flex), Hepa-Merz (L-ornithine L-aspartate for liver), Ursofalk (UDCA for cholestasis). Muscle relaxants (Orphenadrine+Paracetamol – Norgesic, Tizanidine, Baclofen). Hyaluronic acid injection (Hyalgan) for knee OA.' },
+  { q: 'Smokers\' heartburn treatment?', a: 'Gaviscon/Antacid ± PPI (Omeprazole 20 mg before dinner × 14 days OTC max) + Lifestyle (reduce spicy/fatty, no lying 3 h after eating, elevate head) + Stop smoking (Champix — 0.5 mg × 3 days, then 0.5 mg BID × 4 days, then 1 mg BID × 11 weeks).' },
+  { q: 'Antiplatelet with scientific name and aspirin dose?', a: 'Aspirin 75–100 mg (81 mg), Clopidogrel (Plavix), Ticagrelor (Brilinta).' },
+  { q: 'Cough + rhinitis + sore throat in hypertensive or diabetic?', a: 'Avoid Pseudoephedrine/Phenylephrine (raise BP) + oral NSAIDs. Give Paracetamol, saline nasal, 2nd-gen antihistamine, lozenges (short-term — Benzydamine/Strepsils), sugar-free syrups. Supplements: Vit C, Zinc, warm fluids, rest. High fever/dyspnea → doctor.' },
+  { q: 'Back pain / Kidney pain / Ankle sprain?', a: 'See chapter 7 for full triage.' },
+  { q: 'Antibiotic or psychiatric drug without prescription?', a: 'Politely refuse per MOH regulations + explain + offer suitable alternatives + transfer + seek supervisor assistance if escalated.' }
+];
+
+/* ===== EXPECTED INTERVIEW QUESTIONS ===== */
+MSPQ.interviewQs = [
+  { q: 'Tell me about one of your (MS Pharma\'s) products.', a: 'Senergy® — Fixed-dose combination of Amlodipine (DHP CCB → arteriolar vasodilation) and Valsartan (ARB → blocks AT1 receptor). Indicated for essential hypertension not controlled on monotherapy. Key benefit: complementary mechanisms + the ARB reduces amlodipine-induced ankle edema (venodilation balances arteriolar dilation) + one tablet → better adherence. Safety: don\'t combine with ACEi or aliskiren (dual RAS blockade → hyperkalemia, AKI, hypotension); contraindicated in pregnancy. MS Pharma issued a DHPC with SFDA on this in Feb 2026.' },
+  { q: 'Why would a cardiologist choose Obsol® (Bisoprolol) or Ravildo® (Carvedilol) in heart failure?', a: 'They are among the three β-blockers proven to reduce HFrEF mortality (with metoprolol succinate). Bisoprolol: high β1 selectivity, once daily, good with COPD. Carvedilol: α1+β blockade → extra afterload reduction, start 3.125 mg BID with food, titrate every 2 weeks. The rule: start low, go slow.' },
+  { q: 'What is the advantage of Co-Anginet® (Valsartan/HCTZ)?', a: 'Synergy — thiazide shrinks plasma volume and activates RAS → ARB blocks it. ARB also reduces thiazide-induced hypokalemia. One tablet = better adherence. Watch for gout, pregnancy, hyponatremia, sulfa allergy.' },
+  { q: 'Senergy® patient on lisinopril — what would you advise?', a: 'Dual RAS blockade (ACEi + ARB) → hyperkalemia, AKI, hypotension — this is the exact DHPC MS Pharma issued with SFDA in Feb 2026. Communicate with the prescriber to stop one of them.' },
+  { q: 'Glytix® vs Glimepiride as add-on to metformin?', a: 'Glytix® (Sitagliptin): glucose-dependent → low hypoglycemia risk, weight-neutral, safe in elderly and CKD (dose-adjust). Glimepiride: cheaper, more effective A1c reduction, but hypoglycemia risk and weight gain.' },
+  { q: 'How do you counsel a COPD patient starting Triova®?', a: 'Don\'t swallow the capsule — insert in the device, pierce, inhale deeply and slowly, hold 5–10 seconds. Once daily for maintenance — not for acute attacks (carry Salbutamol for those). Avoid letting the powder enter eyes (glaucoma/blurring risk). Dry mouth is common.' },
+  { q: 'Why is Levetiracetam (Antagra®/Kepam®) popular in hospitals?', a: 'Broad spectrum, almost no drug interactions (not CYP), IV form at the same dose as oral (1:1 conversion), usually no TDM needed, relatively safe in pregnancy. Needs renal dose adjustment and monitoring for behavioral changes.' },
+  { q: 'Rasagiline (Ralzyo®) — what interactions would you warn about?', a: 'MAOIs forbidden. Caution with Pethidine, Dextromethorphan, Sympathomimetics (all forbidden). Caution with other serotonergics (SSRI/SNRI/TCA — serotonin syndrome). Reduce dose to 0.5 mg with Ciprofloxacin (CYP1A2 inhibitor).' },
+  { q: 'A pediatrician asks about Axepta® vs methylphenidate?', a: 'Atomoxetine — non-stimulant, not controlled, no abuse risk, suitable with tics/anxiety/addiction history. 24-h coverage, once daily; but full effect needs weeks and less potent than stimulants. Monitor suicidal thoughts in children, BP, pulse, growth.' },
+  { q: 'Caspofungin (Cangin®) — when and how?', a: 'First-line in candidemia/invasive candidiasis and works against fluconazole-resistant Candida (glabrata/krusei). Aspergillosis salvage therapy. Febrile neutropenia. 70 mg loading, then 50 mg/day (70 mg if >80 kg or enzyme inducers). IV over 1 hour. Low renal toxicity vs amphotericin.' },
+  { q: 'Introduce yourself (in English).', a: 'Name, degree & university, internship/training sites, experience, 1–2 strengths linked to the role, why MS Pharma. (Do not mention age or neighborhood — it\'s on the CV.)' },
+  { q: 'Your role after graduation?', a: 'Use STAR: Situation, Task, Action (data collection/analysis/writing), Result.' },
+  { q: 'Conflict with a colleague / a nurse / an angry patient?', a: 'Private conversation, focus on the patient and policy, escalate to supervisor only if repeated, document.' },
+  { q: 'Where do you see yourself in two years?', a: 'Excellence in the scientific knowledge of the product line, building professional relationships with doctors, developing detailing skills, then project/training leadership.' },
+  { q: 'Working alone or in a team? Will you accept working outside your area?', a: 'Flexibility on both: in a team per the mission, with examples; honest about mobility.' },
+  { q: 'Detailing formula (medical rep)?', a: 'Feature (property: e.g. ODT) ← Advantage (dissolves without water) ← Benefit (suits migraine patient with nausea) ← Close (do you think it suits this week?) ← Evidence/Safety.' }
+];
+
+/* ============================================================
+   GAME ENGINE + VIEWS
+   ============================================================ */
+
+const LEVELS = [
+  { xp: 0, en: 'Pharmacy Intern', ar: 'متدرّب صيدلة' },
+  { xp: 100, en: 'Junior Rep', ar: 'مندوب مبتدئ' },
+  { xp: 300, en: 'Medical Rep', ar: 'مندوب طبي' },
+  { xp: 700, en: 'Senior Rep', ar: 'مندوب متمرّس' },
+  { xp: 1500, en: 'Product Specialist', ar: 'أخصائي منتج' },
+  { xp: 3000, en: 'MS Pharma Ambassador', ar: 'سفير MS Pharma' },
+  { xp: 5000, en: 'Chief Rep', ar: 'كبير المندوبين' }
+];
+
+const BADGES = [
+  { id: 'first', ico: '🎴', en: 'First Card', ar: 'أول بطاقة', desc_en: 'Flip your first flashcard', desc_ar: 'اقلب أول بطاقة' },
+  { id: 'streak3', ico: '🔥', en: '3-Day Streak', ar: 'سلسلة 3 أيام', desc_en: 'Study 3 days in a row', desc_ar: 'ادرس 3 أيام متتالية' },
+  { id: 'streak7', ico: '💊', en: 'Week Warrior', ar: 'محارب الأسبوع', desc_en: '7 days in a row', desc_ar: '7 أيام متتالية' },
+  { id: 'cardio', ico: '❤️', en: 'Cardio Master', ar: 'بطل القلبية', desc_en: 'Finish Cardiovascular quiz', desc_ar: 'أنهِ اختبار القلبية' },
+  { id: 'diabetes', ico: '🍬', en: 'Diabetes Guru', ar: 'خبير السكري', desc_en: 'Finish Diabetes quiz', desc_ar: 'أنهِ اختبار السكري' },
+  { id: 'abx', ico: '🦠', en: 'Antibiotics Expert', ar: 'خبير المضادات', desc_en: 'Finish Antibiotics quiz', desc_ar: 'أنهِ اختبار المضادات' },
+  { id: 'cns', ico: '🧠', en: 'CNS Scholar', ar: 'عالم الأعصاب', desc_en: 'Finish CNS quiz', desc_ar: 'أنهِ اختبار الأعصاب' },
+  { id: 'ms19', ico: '💎', en: 'MS Pharma Insider', ar: 'من داخل MS Pharma', desc_en: 'View all 19 products', desc_ar: 'شاهد المنتجات الـ19' },
+  { id: 'speed', ico: '⚡', en: 'Speed Demon', ar: 'سيف السرعة', desc_en: 'Score 15+ in Speed Round', desc_ar: 'سجّل 15+ في الجولة السريعة' },
+  { id: 'precision', ico: '🎯', en: 'Precision', ar: 'دقة', desc_en: 'Perfect quiz run', desc_ar: 'جولة اختبار كاملة بلا خطأ' },
+  { id: 'interview', ico: '🎤', en: 'Interview Boss', ar: 'بطل المقابلة', desc_en: 'Complete Interview Sim', desc_ar: 'أكمل محاكاة المقابلة' },
+  { id: 'match', ico: '🧩', en: 'Matchmaker', ar: 'المطابق', desc_en: 'Complete a Match round', desc_ar: 'أكمل جولة مطابقة' }
+];
+
+const state = {
+  lang: 'ar',
+  theme: null,
+  xp: 0,
+  streak: 0,
+  lastDate: null,
+  badges: [],
+  mastery: {},
+  sr: {},
+  seenProducts: []
+};
+
+function load() {
+  try {
+    const raw = localStorage.getItem('mspq_v1');
+    if (raw) Object.assign(state, JSON.parse(raw));
+  } catch (e) {}
+  if (!state.theme) {
+    try { state.theme = localStorage.getItem('mspq_theme'); } catch (e) {}
+  }
+}
+function save() {
+  try { localStorage.setItem('mspq_v1', JSON.stringify(state)); } catch (e) {}
+}
+
+function today() { return new Date().toISOString().slice(0, 10); }
+function checkStreak() {
+  const t = today();
+  if (state.lastDate === t) return;
+  if (state.lastDate) {
+    const d = new Date(t) - new Date(state.lastDate);
+    const days = Math.round(d / 86400000);
+    if (days === 1) state.streak += 1;
+    else if (days > 1) state.streak = 1;
+  } else {
+    state.streak = 1;
+  }
+  state.lastDate = t;
+  save();
+  if (state.streak === 3) earn('streak3');
+  if (state.streak === 7) earn('streak7');
+}
+
+function level() {
+  let lv = 0;
+  for (let i = LEVELS.length - 1; i >= 0; i--) if (state.xp >= LEVELS[i].xp) { lv = i; break; }
+  return lv;
+}
+function nextLevelXp() {
+  const lv = level();
+  return LEVELS[lv + 1] ? LEVELS[lv + 1].xp : LEVELS[lv].xp;
+}
+function addXp(n) {
+  const before = level();
+  state.xp += n;
+  save();
+  updateBar();
+  const after = level();
+  if (after > before) toast(t('Level up! ', 'ترقية! ') + (state.lang === 'ar' ? LEVELS[after].ar : LEVELS[after].en), 'level');
+  else if (n > 0) toast('+' + n + ' XP', 'good');
+}
+
+function earn(id) {
+  if (state.badges.includes(id)) return;
+  state.badges.push(id); save();
+  const b = BADGES.find(x => x.id === id);
+  if (b) toast(b.ico + ' ' + (state.lang === 'ar' ? b.ar : b.en), 'badge');
+}
+
+function t(en, ar) { return state.lang === 'ar' ? ar : en; }
+function tObj(o, key) { return state.lang === 'ar' ? (o[key + 'Ar'] || o[key + 'En']) : (o[key + 'En'] || o[key + 'Ar']); }
+
+function toast(msg, cls) {
+  const el = document.createElement('div');
+  el.className = 'toast ' + (cls || '');
+  el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 2600);
+}
+
+function updateBar() {
+  const lv = level();
+  const curBase = LEVELS[lv].xp;
+  const nxt = LEVELS[lv + 1] ? LEVELS[lv + 1].xp : curBase + 1;
+  const pct = Math.min(100, Math.round((state.xp - curBase) / (nxt - curBase) * 100));
+  document.getElementById('xpBar').style.width = pct + '%';
+  document.getElementById('lvlChip').innerHTML = (state.lang === 'ar' ? 'المستوى ' : 'Lv ') + '<b>' + (lv + 1) + '</b>';
+  document.getElementById('streakChip').innerHTML = '🔥 <b>' + state.streak + '</b>';
+  document.getElementById('langBtn').textContent = state.lang === 'ar' ? 'EN' : 'ع';
+  document.getElementById('brandTxt').textContent = state.lang === 'ar' ? 'رحلة MS Pharma' : 'MS Pharma Quest';
+}
+
+function applyLang() {
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+}
+function applyTheme() {
+  if (state.theme) document.documentElement.setAttribute('data-theme', state.theme);
+  else document.documentElement.removeAttribute('data-theme');
+}
+
+/* ===== Router ===== */
+const VIEWS = ['home', 'chapters', 'chapter', 'flash', 'quiz', 'match', 'speed', 'interview', 'products', 'product', 'rapid', 'brands', 'badges'];
+function show(view, arg) {
+  VIEWS.forEach(v => document.getElementById('v-' + v).classList.toggle('hidden', v !== view));
+  window.scrollTo(0, 0);
+  const fn = window['render_' + view];
+  if (fn) fn(arg);
+}
+function route() {
+  const h = (location.hash || '#home').replace('#', '');
+  const [v, arg] = h.split('/');
+  if (!VIEWS.includes(v)) { location.hash = '#home'; return; }
+  show(v, arg);
+}
+window.addEventListener('hashchange', route);
+
+/* ===== HOME ===== */
+window.render_home = function () {
+  const lv = level();
+  const total = MSPQ.chapters.length;
+  const mastered = Object.values(state.mastery).filter(m => (m.quizDone || 0) > 0).length;
+  const el = document.getElementById('v-home');
+  el.innerHTML = `
+    <section class="hero">
+      <div class="eyebrow">${t('MS Pharma · KSA · Interview Prep', 'MS Pharma · السعودية · تحضير المقابلة')}</div>
+      <h1>${t('Pure Scientific Interview, Gamified.', 'المقابلة العلمية — بطريقة ممتعة.')}</h1>
+      <p class="lead">${t(
+        '55 pages of the MS Pharma Interview Guide, re-arranged as 16 chapters, 19 products, 8 drug pillars, and 7 game modes. Daily practice with XP, streaks, and spaced repetition.',
+        '55 صفحة من دليل مقابلة MS Pharma، مُعادة كـ 16 فصلًا و 19 منتجًا و 8 محاور دوائية و 7 أنماط لعب. تدريب يومي مع نقاط وسلسلة ومراجعة ذكية.'
+      )}</p>
+    </section>
+
+    <div class="stats-strip">
+      <div class="stat"><div class="k">${t('Level', 'المستوى')}</div><div class="v">${lv + 1}</div></div>
+      <div class="stat"><div class="k">${t('XP', 'النقاط')}</div><div class="v">${state.xp}</div></div>
+      <div class="stat"><div class="k">${t('Streak', 'السلسلة')}</div><div class="v">${state.streak} 🔥</div></div>
+      <div class="stat"><div class="k">${t('Mastered', 'أتقنتها')}</div><div class="v">${mastered}/${total}</div></div>
+    </div>
+
+    <div class="section-h">
+      <h2>${t('Game Modes', 'أنماط اللعب')}</h2>
+      <span class="sub">${t('Pick one to start', 'اختر واحدًا للبدء')}</span>
+    </div>
+    <div class="modes">
+      ${modeCard('flash', '🎴', t('Flashcards', 'بطاقات'), t('Spaced repetition — learn MOA, AEs, CIs', 'مراجعة ذكية — آلية العمل والأعراض وموانع الاستعمال'))}
+      ${modeCard('quiz', '🎯', t('Boss Quiz', 'اختبار الزعيم'), t('MCQ with 3 lives per chapter', 'أسئلة اختيارية مع 3 أرواح لكل فصل'))}
+      ${modeCard('match', '🧩', t('Brand ↔ Generic', 'تجاري ↔ علمي'), t('Memory match the brand with its generic', 'طابق التجاري مع العلمي'))}
+      ${modeCard('speed', '⚡', t('Speed Round', 'الجولة السريعة'), t('60 seconds, rapid-fire MCQ', '60 ثانية، أسئلة سريعة'))}
+      ${modeCard('interview', '🎤', t('Interview Sim', 'محاكاة المقابلة'), t('Expected questions with model answers', 'أسئلة متوقعة مع إجابات نموذجية'))}
+      ${modeCard('products', '💎', t('Products Vault', 'خزانة المنتجات'), t('All 19 MS Pharma products, detailed', 'كل 19 منتجًا من MS Pharma بالتفصيل'))}
+      ${modeCard('rapid', '📚', t('Rapid-Fire Bank', 'بنك الأسئلة السريعة'), t('30+ real interview questions', 'أكثر من 30 سؤالًا من مقابلات حقيقية'))}
+      ${modeCard('badges', '🏆', t('Achievements', 'الإنجازات'), t('Badges you\'ve earned so far', 'الشارات التي حصلت عليها'))}
+    </div>
+
+    <div class="section-h">
+      <h2>${t('Chapters', 'الفصول')}</h2>
+      <span class="sub">${t('Study one chapter at a time', 'ادرس فصلًا واحدًا في كل مرة')}</span>
+    </div>
+    <div class="chaps">
+      ${MSPQ.chapters.map(c => chapCard(c)).join('')}
+    </div>
+
+    <div class="section-h">
+      <h2>${t('Brand → Generic Index', 'فهرس الأسماء التجارية → العلمية')}</h2>
+    </div>
+    <button class="chap" onclick="location.hash='#brands'">
+      <div class="num">A-Z</div>
+      <div class="body">
+        <div class="title">${t('150+ brand names mapped to generic', '150+ اسم تجاري مربوطًا بالعلمي')}</div>
+        <div class="sub">${t('From Dr. Makki\'s notes, corrected', 'من ملاحظات د. مكي، مع التصحيحات')}</div>
+      </div>
+    </button>
+  `;
+};
+
+function modeCard(mode, ico, ttl, dsc) {
+  return `<button class="mode" onclick="location.hash='#${mode}'">
+    <div class="ico">${ico}</div>
+    <div class="ttl">${ttl}</div>
+    <div class="dsc">${dsc}</div>
+  </button>`;
+}
+
+function chapCard(c) {
+  const m = state.mastery[c.id] || {};
+  const pct = Math.min(100, (m.quizDone || 0) * 20 + (m.flashDone || 0) * 2);
+  return `<button class="chap" onclick="location.hash='#chapter/${c.id}'">
+    <div class="num">${c.num}</div>
+    <div class="body">
+      <div class="title">${c.ico} ${tObj(c, 'title')}</div>
+      <div class="sub">${c.classes.length} ${t('classes', 'فئات')} · ${c.mcq ? c.mcq.length : 0} ${t('MCQs', 'أسئلة اختيار')}</div>
+      <div class="bar-mini"><span style="width:${pct}%"></span></div>
+    </div>
+  </button>`;
+}
+
+/* ===== CHAPTER PICKER (when entering a mode that needs a chapter) ===== */
+window.render_chapters = function (mode) {
+  mode = mode || sessionStorage.getItem('mspq_mode') || 'flash';
+  sessionStorage.setItem('mspq_mode', mode);
+  const titles = { flash: t('Flashcards', 'بطاقات'), quiz: t('Boss Quiz', 'اختبار الزعيم'), speed: t('Speed Round', 'الجولة السريعة') };
+  document.getElementById('v-chapters').innerHTML = `
+    <button class="back" onclick="location.hash='#home'">← ${t('Home', 'الرئيسية')}</button>
+    <h1 style="font-size:24px;margin-bottom:6px">${t('Pick a chapter', 'اختر فصلًا')}</h1>
+    <p style="color:var(--muted);margin:0 0 16px;font-size:14px">${t('For', 'لنمط')} ${titles[mode] || mode}</p>
+    <div class="chaps">
+      ${MSPQ.chapters.map(c => `<button class="chap" onclick="location.hash='#${mode}/${c.id}'">
+        <div class="num">${c.num}</div>
+        <div class="body">
+          <div class="title">${c.ico} ${tObj(c, 'title')}</div>
+          <div class="sub">${c.classes.length} ${t('classes', 'فئات')}</div>
+        </div>
+      </button>`).join('')}
+    </div>
+  `;
+};
+
+/* Re-route single-word mode hashes to the chapter picker */
+['flash', 'quiz', 'speed'].forEach(m => {
+  window['render_' + m] = function (arg) {
+    if (!arg) { show('chapters', m); return; }
+    window['render_' + m + '_run'](arg);
+  };
+});
+
+/* ===== CHAPTER DEEP DIVE (8 pillars per drug class) ===== */
+window.render_chapter = function (id) {
+  const c = MSPQ.chapters.find(x => x.id === id);
+  if (!c) { location.hash = '#home'; return; }
+  document.getElementById('v-chapter').innerHTML = `
+    <button class="back" onclick="location.hash='#home'">← ${t('Home', 'الرئيسية')}</button>
+    <div class="eyebrow">${t('Chapter', 'الفصل')} ${c.num}</div>
+    <h1 style="font-size:28px;margin-bottom:6px">${c.ico} ${tObj(c, 'title')}</h1>
+    ${c.disease ? `<p style="color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 4px">${c.disease}</p>` : ''}
+    ${c.staging ? `<p style="color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 14px"><b>${t('Staging:', 'التصنيف:')}</b> ${c.staging}</p>` : ''}
+
+    <div class="section-h"><h2>${t('Study modes for this chapter', 'أنماط الدراسة لهذا الفصل')}</h2></div>
+    <div class="modes">
+      ${modeCard('flash/' + c.id, '🎴', t('Flashcards', 'بطاقات'), t('Review all pillars', 'راجع جميع المحاور'))}
+      ${modeCard('quiz/' + c.id, '🎯', t('Quiz', 'اختبار'), c.mcq ? c.mcq.length + ' MCQs' : '—')}
+      ${modeCard('speed/' + c.id, '⚡', t('Speed', 'سرعة'), t('60-sec challenge', 'تحدي 60 ثانية'))}
+    </div>
+
+    ${c.products && c.products.length ? `
+      <div class="section-h"><h2>${t('MS Pharma products in this chapter', 'منتجات MS Pharma في هذا الفصل')}</h2></div>
+      <div class="prods">
+        ${c.products.map(pid => {
+          const p = MSPQ.products.find(x => x.id === pid); if (!p) return '';
+          return `<button class="prod ${state.seenProducts.includes(p.id) ? 'unlocked' : ''}" onclick="location.hash='#product/${p.id}'">
+            <div class="brand">${p.brand}</div>
+            <div class="generic">${p.generic}</div>
+            <div class="class">${p.klass} · ${p.form}</div>
+          </button>`;
+        }).join('')}
+      </div>
+    ` : ''}
+
+    <div class="section-h"><h2>${t('Drug classes (tap to expand)', 'الفئات الدوائية (اضغط للفتح)')}</h2></div>
+    ${c.classes.map((cls, i) => `
+      <details style="background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-bottom:8px">
+        <summary style="cursor:pointer;font-weight:700;font-size:15px;list-style:none"><span style="color:var(--accent);font-family:var(--f-mono);font-size:12px;margin-inline-end:8px">${String(i+1).padStart(2,'0')}</span>${cls.nameEn}</summary>
+        <div class="pillars">
+          <div class="pillar pc"><div class="lbl">Classification · التصنيف</div><div class="content">${cls.examples || '—'}</div></div>
+          <div class="pillar pm"><div class="lbl">MOA · آلية العمل</div><div class="content">${cls.moa || '—'}</div></div>
+          <div class="pillar pa"><div class="lbl">Adverse Effects · الأعراض</div><div class="content">${cls.ae || '—'}</div></div>
+          ${cls.ci ? `<div class="pillar pi"><div class="lbl">Contraindications · الموانع</div><div class="content">${cls.ci}</div></div>` : ''}
+          ${cls.ind ? `<div class="pillar px"><div class="lbl">Indications · دواعي الاستعمال</div><div class="content">${cls.ind}</div></div>` : ''}
+          ${cls.counseling ? `<div class="pillar pk"><div class="lbl">Counseling · إرشاد المريض</div><div class="content">${cls.counseling}</div></div>` : ''}
+          ${cls.pearl ? `<div class="pillar pz"><div class="lbl">💡 Pearl · معلومة ذهبية</div><div class="content">${cls.pearl}</div></div>` : ''}
+        </div>
+      </details>
+    `).join('')}
+  `;
+};
+
+/* ===== FLASHCARDS (Leitner spaced repetition) ===== */
+function buildFlashcards(chap) {
+  const cards = [];
+  chap.classes.forEach(cls => {
+    const base = chap.id + '_' + cls.id + '_';
+    if (cls.moa) cards.push({ id: base + 'moa', tag: 'MOA · آلية العمل', q: cls.nameEn + ' — MOA?', a: cls.moa });
+    if (cls.ae) cards.push({ id: base + 'ae', tag: 'Adverse Effects', q: cls.nameEn + ' — Adverse effects?', a: cls.ae });
+    if (cls.ci) cards.push({ id: base + 'ci', tag: 'Contraindications', q: cls.nameEn + ' — Contraindications?', a: cls.ci });
+    if (cls.ind) cards.push({ id: base + 'ind', tag: 'Indications', q: cls.nameEn + ' — Indications?', a: cls.ind });
+    if (cls.examples) cards.push({ id: base + 'ex', tag: 'Classification', q: cls.nameEn + ' — Examples?', a: cls.examples });
+    if (cls.pearl) cards.push({ id: base + 'p', tag: '💡 Pearl', q: cls.nameEn + ' — The pearl?', a: cls.pearl });
+    if (cls.counseling) cards.push({ id: base + 'co', tag: 'Counseling', q: cls.nameEn + ' — Counseling?', a: cls.counseling });
+  });
+  return cards;
+}
+function dueCards(cards) {
+  const now = Date.now();
+  return cards.filter(c => {
+    const r = state.sr[c.id];
+    if (!r) return true;
+    return (r.due || 0) <= now;
+  });
+}
+
+let flashState = null;
+window.render_flash_run = function (chapId) {
+  const chap = MSPQ.chapters.find(x => x.id === chapId); if (!chap) { location.hash = '#home'; return; }
+  const all = buildFlashcards(chap);
+  const due = dueCards(all);
+  const deck = (due.length ? due : all).slice().sort(() => Math.random() - 0.5);
+  flashState = { chap, deck, idx: 0, flipped: false };
+  state.mastery[chap.id] = state.mastery[chap.id] || {};
+  drawFlash();
+};
+function drawFlash() {
+  const { chap, deck, idx, flipped } = flashState;
+  if (idx >= deck.length) {
+    document.getElementById('v-flash').innerHTML = `
+      <button class="back" onclick="location.hash='#chapter/${chap.id}'">← ${t('Chapter', 'الفصل')}</button>
+      <div class="end">
+        <div class="big">🎉</div>
+        <h2>${t('Deck finished!', 'انتهت المجموعة!')}</h2>
+        <p>${deck.length} ${t('cards reviewed', 'بطاقة تمت مراجعتها')}</p>
+        <div class="cta">
+          <button class="btn" onclick="render_flash_run('${chap.id}')">${t('Study again', 'مراجعة مرة أخرى')}</button>
+          <button class="btn ghost" onclick="location.hash='#chapter/${chap.id}'">${t('Back to chapter', 'رجوع للفصل')}</button>
+        </div>
+      </div>`;
+    return;
+  }
+  const card = deck[idx];
+  const pct = Math.round(idx / deck.length * 100);
+  document.getElementById('v-flash').innerHTML = `
+    <button class="back" onclick="location.hash='#chapter/${chap.id}'">← ${chap.ico} ${tObj(chap,'title')}</button>
+    <div class="progress-top"><span style="width:${pct}%"></span></div>
+    <div style="color:var(--muted);font-size:13px;text-align:center">${idx + 1} / ${deck.length}</div>
+    <div class="card-stage">
+      <div class="flashcard ${flipped ? 'flipped' : ''}" id="fc" onclick="flipFlash()">
+        <div class="face front">
+          <div class="tag">${card.tag}</div>
+          <div class="q">${card.q}</div>
+          <div class="hint">${t('tap to flip', 'اضغط للقلب')}</div>
+        </div>
+        <div class="face back">
+          <div class="tag">${t('Answer', 'الإجابة')}</div>
+          <div class="a">${card.a}</div>
+          <div class="hint">${t('rate below', 'قيّم بالأسفل')}</div>
+        </div>
+      </div>
+    </div>
+    <div class="rate-row ${flipped ? '' : 'hidden'}">
+      <button class="rate again" onclick="rateFlash(0)">${t('Again', 'أعد')}</button>
+      <button class="rate good" onclick="rateFlash(1)">${t('Good', 'جيد')}</button>
+      <button class="rate easy" onclick="rateFlash(2)">${t('Easy', 'سهل')}</button>
+    </div>`;
+}
+window.flipFlash = function () {
+  flashState.flipped = !flashState.flipped;
+  drawFlash();
+  if (!state.badges.includes('first')) earn('first');
+  checkStreak();
+};
+window.rateFlash = function (score) {
+  const card = flashState.deck[flashState.idx];
+  const r = state.sr[card.id] || { box: 0 };
+  if (score === 0) r.box = 0;
+  else if (score === 1) r.box = Math.min(4, (r.box || 0) + 1);
+  else r.box = Math.min(4, (r.box || 0) + 2);
+  const intervals = [1, 2, 4, 8, 14];
+  r.due = Date.now() + intervals[r.box] * 86400000;
+  state.sr[card.id] = r;
+  state.mastery[flashState.chap.id].flashDone = (state.mastery[flashState.chap.id].flashDone || 0) + 1;
+  addXp(score === 0 ? 2 : score === 1 ? 5 : 8);
+  flashState.idx += 1;
+  flashState.flipped = false;
+  drawFlash();
+};
+
+/* ===== QUIZ (MCQ with lives) ===== */
+let quizState = null;
+window.render_quiz_run = function (chapId) {
+  const chap = MSPQ.chapters.find(x => x.id === chapId); if (!chap || !chap.mcq || !chap.mcq.length) {
+    document.getElementById('v-quiz').innerHTML = `<button class="back" onclick="location.hash='#home'">← ${t('Home','الرئيسية')}</button><p>${t('No quiz available for this chapter yet.','لا يوجد اختبار متاح لهذا الفصل بعد.')}</p>`;
+    return;
+  }
+  const qs = chap.mcq.slice().sort(() => Math.random() - 0.5);
+  quizState = { chap, qs, idx: 0, lives: 3, correct: 0, streakInside: 0, perfect: true };
+  state.mastery[chap.id] = state.mastery[chap.id] || {};
+  drawQuiz();
+};
+function drawQuiz() {
+  const { chap, qs, idx, lives, correct } = quizState;
+  if (lives === 0 || idx >= qs.length) {
+    const won = lives > 0;
+    state.mastery[chap.id].quizDone = (state.mastery[chap.id].quizDone || 0) + 1;
+    if (won) {
+      if (chap.id === 'cardio') earn('cardio');
+      if (chap.id === 'diabetes') earn('diabetes');
+      if (chap.id === 'abx') earn('abx');
+      if (chap.id === 'cns') earn('cns');
+      if (quizState.perfect) earn('precision');
+    }
+    document.getElementById('v-quiz').innerHTML = `
+      <button class="back" onclick="location.hash='#chapter/${chap.id}'">← ${t('Chapter','الفصل')}</button>
+      <div class="end">
+        <div class="big">${won ? '🏆' : '💀'}</div>
+        <h2>${won ? t('Boss defeated!', 'انتصرت على الزعيم!') : t('Try again', 'حاول مجددًا')}</h2>
+        <p>${t('Score', 'النتيجة')}: <b>${correct}/${qs.length}</b></p>
+        <p>${t('Lives left', 'الأرواح المتبقية')}: ${'❤️'.repeat(lives) || '—'}</p>
+        <div class="cta">
+          <button class="btn" onclick="render_quiz_run('${chap.id}')">${t('Replay', 'إعادة')}</button>
+          <button class="btn ghost" onclick="location.hash='#chapter/${chap.id}'">${t('Back', 'رجوع')}</button>
+        </div>
+      </div>`;
+    save();
+    return;
+  }
+  const q = qs[idx];
+  const pct = Math.round(idx / qs.length * 100);
+  document.getElementById('v-quiz').innerHTML = `
+    <button class="back" onclick="location.hash='#chapter/${chap.id}'">← ${chap.ico} ${tObj(chap,'title')}</button>
+    <div class="progress-top"><span style="width:${pct}%"></span></div>
+    <div class="quiz-wrap">
+      <div class="quiz-top">
+        <span>${t('Question', 'سؤال')} ${idx + 1} / ${qs.length}</span>
+        <span class="lives">${'❤️'.repeat(lives)}${'🖤'.repeat(3-lives)}</span>
+      </div>
+      <div class="question">
+        <div class="q-sub">${chap.ico} ${tObj(chap,'title')}</div>
+        <div class="q-text">${q.q}</div>
+      </div>
+      <div class="choices" id="choices">
+        ${q.c.map((c, i) => `<button class="choice" onclick="answerQuiz(${i})">${c}</button>`).join('')}
+      </div>
+      <div class="explain hidden" id="explain"></div>
+      <button class="next-btn hidden" id="nextBtn" onclick="nextQuiz()">${t('Next →', 'التالي ←')}</button>
+    </div>`;
+}
+window.answerQuiz = function (i) {
+  const q = quizState.qs[quizState.idx];
+  document.querySelectorAll('#choices .choice').forEach((b, bi) => {
+    b.disabled = true;
+    if (bi === q.a) b.classList.add('correct');
+    else if (bi === i) b.classList.add('wrong');
+  });
+  const exp = document.getElementById('explain');
+  exp.innerHTML = '<b>' + (i === q.a ? '✓ ' + t('Correct!', 'صحيح!') : '✗ ' + t('Not quite.', 'ليس تمامًا.')) + '</b><br>' + q.exp;
+  exp.classList.remove('hidden');
+  document.getElementById('nextBtn').classList.remove('hidden');
+  if (i === q.a) {
+    quizState.correct += 1;
+    quizState.streakInside += 1;
+    addXp(10 + (quizState.streakInside >= 3 ? 5 : 0));
+  } else {
+    quizState.lives -= 1;
+    quizState.streakInside = 0;
+    quizState.perfect = false;
+    toast(t('−1 life', '−1 روح'), '');
+  }
+};
+window.nextQuiz = function () { quizState.idx += 1; drawQuiz(); };
+
+/* ===== MATCH (Brand ↔ Generic) ===== */
+let matchState = null;
+window.render_match = function () {
+  const all = [];
+  Object.entries(MSPQ.brands).forEach(([letter, pairs]) => pairs.forEach(p => all.push({ brand: p[0], generic: p[1] })));
+  const pool = all.slice().sort(() => Math.random() - 0.5).slice(0, 8);
+  const tiles = [];
+  pool.forEach((p, i) => {
+    tiles.push({ id: 'b' + i, pair: i, text: p.brand, type: 'brand' });
+    tiles.push({ id: 'g' + i, pair: i, text: p.generic, type: 'generic' });
+  });
+  tiles.sort(() => Math.random() - 0.5);
+  matchState = { tiles, selected: null, matched: 0, moves: 0 };
+  drawMatch();
+};
+function drawMatch() {
+  document.getElementById('v-match').innerHTML = `
+    <button class="back" onclick="location.hash='#home'">← ${t('Home','الرئيسية')}</button>
+    <h1 style="font-size:24px;margin-bottom:4px">${t('Brand ↔ Generic Match', 'طابق التجاري ↔ العلمي')}</h1>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 10px">${t('Moves', 'الحركات')}: ${matchState.moves} · ${t('Matched', 'طابقت')}: ${matchState.matched}/8</p>
+    <div class="match-grid" id="mgrid">
+      ${matchState.tiles.map(ti => `<button class="match-tile" data-id="${ti.id}" onclick="pickMatch('${ti.id}')">${ti.text}</button>`).join('')}
+    </div>`;
+}
+window.pickMatch = function (id) {
+  const grid = document.getElementById('mgrid');
+  const btn = grid.querySelector('[data-id="' + id + '"]');
+  if (btn.classList.contains('matched') || btn.classList.contains('sel')) return;
+  const t2 = matchState.tiles.find(x => x.id === id);
+  if (!matchState.selected) { matchState.selected = t2; btn.classList.add('sel'); return; }
+  const prev = matchState.selected;
+  const prevBtn = grid.querySelector('[data-id="' + prev.id + '"]');
+  matchState.moves += 1;
+  if (t2.pair === prev.pair && t2.type !== prev.type) {
+    btn.classList.remove('sel'); prevBtn.classList.remove('sel');
+    btn.classList.add('matched'); prevBtn.classList.add('matched');
+    matchState.matched += 1;
+    matchState.selected = null;
+    addXp(8);
+    if (matchState.matched === 8) {
+      earn('match');
+      setTimeout(() => {
+        document.getElementById('v-match').innerHTML = `
+          <button class="back" onclick="location.hash='#home'">← ${t('Home','الرئيسية')}</button>
+          <div class="end">
+            <div class="big">🧩</div>
+            <h2>${t('All matched!', 'تم مطابقة الكل!')}</h2>
+            <p>${t('Moves', 'الحركات')}: <b>${matchState.moves}</b> (${t('best possible 8','أفضل ممكن 8')})</p>
+            <div class="cta">
+              <button class="btn" onclick="render_match()">${t('Play again', 'العب مجددًا')}</button>
+              <button class="btn ghost" onclick="location.hash='#home'">${t('Home', 'الرئيسية')}</button>
+            </div>
+          </div>`;
+      }, 400);
+    } else {
+      drawMatch();
+    }
+  } else {
+    btn.classList.add('sel', 'miss'); prevBtn.classList.add('miss');
+    setTimeout(() => {
+      btn.classList.remove('sel', 'miss'); prevBtn.classList.remove('sel', 'miss');
+      matchState.selected = null;
+    }, 700);
+  }
+};
+
+/* ===== SPEED (60s MCQ rapid-fire) ===== */
+let speedState = null;
+window.render_speed_run = function (chapId) {
+  const chap = MSPQ.chapters.find(x => x.id === chapId); if (!chap || !chap.mcq) { location.hash = '#home'; return; }
+  const qs = chap.mcq.slice().sort(() => Math.random() - 0.5);
+  speedState = { chap, qs, idx: 0, score: 0, time: 60, timer: null };
+  speedState.timer = setInterval(() => {
+    speedState.time -= 1;
+    if (speedState.time <= 0) { clearInterval(speedState.timer); endSpeed(); }
+    else { const tm = document.getElementById('spTimer'); if (tm) { tm.textContent = speedState.time + 's'; tm.classList.toggle('low', speedState.time <= 10); } }
+  }, 1000);
+  drawSpeed();
+};
+function drawSpeed() {
+  const { chap, qs, idx, score, time } = speedState;
+  const q = qs[idx % qs.length];
+  document.getElementById('v-speed').innerHTML = `
+    <button class="back" onclick="endSpeed(true)">← ${t('End', 'إنهاء')}</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span class="chip">⚡ ${t('Score', 'النتيجة')}: <b>${score}</b></span>
+      <span class="timer ${time<=10?'low':''}" id="spTimer">${time}s</span>
+    </div>
+    <div class="quiz-wrap">
+      <div class="question"><div class="q-text">${q.q}</div></div>
+      <div class="choices">
+        ${q.c.map((c, i) => `<button class="choice" onclick="answerSpeed(${i})">${c}</button>`).join('')}
+      </div>
+    </div>`;
+}
+window.answerSpeed = function (i) {
+  const q = speedState.qs[speedState.idx % speedState.qs.length];
+  if (i === q.a) { speedState.score += 1; addXp(5); }
+  else { speedState.time = Math.max(0, speedState.time - 3); }
+  speedState.idx += 1;
+  drawSpeed();
+};
+function endSpeed(early) {
+  if (speedState.timer) clearInterval(speedState.timer);
+  const { chap, score } = speedState;
+  if (score >= 15) earn('speed');
+  document.getElementById('v-speed').innerHTML = `
+    <button class="back" onclick="location.hash='#home'">← ${t('Home','الرئيسية')}</button>
+    <div class="end">
+      <div class="big">⚡</div>
+      <h2>${early ? t('Ended early', 'انتهت مبكرًا') : t('Time!', 'انتهى الوقت!')}</h2>
+      <p>${t('Score', 'النتيجة')}: <b>${score}</b></p>
+      <div class="cta">
+        <button class="btn" onclick="render_speed_run('${chap.id}')">${t('Play again', 'العب مجددًا')}</button>
+        <button class="btn ghost" onclick="location.hash='#home'">${t('Home', 'الرئيسية')}</button>
+      </div>
+    </div>`;
+}
+
+/* ===== INTERVIEW SIM ===== */
+window.render_interview = function () {
+  const qs = MSPQ.interviewQs;
+  document.getElementById('v-interview').innerHTML = `
+    <button class="back" onclick="location.hash='#home'">← ${t('Home','الرئيسية')}</button>
+    <div class="eyebrow">${t('Interview Simulation', 'محاكاة المقابلة')}</div>
+    <h1 style="font-size:24px;margin-bottom:6px">${t('Say your answer out loud, then reveal the model', 'قل إجابتك بصوت عالٍ، ثم اكشف النموذج')}</h1>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 16px">${qs.length} ${t('expected questions', 'سؤالًا متوقعًا')}</p>
+    ${qs.map((q, i) => `
+      <div class="iq" id="iq${i}">
+        <div class="ask">${i + 1}. ${q.q}</div>
+        <div class="ans hidden" id="ans${i}">${q.a}</div>
+        <div class="iq-row">
+          <button class="iq-btn primary" onclick="revealIq(${i})">${t('Reveal', 'اكشف')}</button>
+          <button class="iq-btn" onclick="rateIq(${i}, 'confident')">${t('Confident', 'واثق')}</button>
+          <button class="iq-btn" onclick="rateIq(${i}, 'shaky')">${t('Shaky', 'مُتردّد')}</button>
+          <button class="iq-btn" onclick="rateIq(${i}, 'blank')">${t('Blanked', 'جمد')}</button>
+        </div>
+      </div>
+    `).join('')}
+    <div style="text-align:center;padding:24px 0"><button class="btn" onclick="finishIq()">${t('I&rsquo;m done', 'أنهيت')}</button></div>`;
+};
+window.revealIq = function (i) {
+  document.getElementById('ans' + i).classList.remove('hidden');
+};
+window.rateIq = function (i, how) {
+  const xp = how === 'confident' ? 15 : how === 'shaky' ? 8 : 3;
+  addXp(xp);
+  const node = document.getElementById('iq' + i);
+  node.style.opacity = 0.55;
+  node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+window.finishIq = function () {
+  earn('interview');
+  location.hash = '#home';
+};
+
+/* ===== PRODUCTS VAULT ===== */
+window.render_products = function () {
+  document.getElementById('v-products').innerHTML = `
+    <button class="back" onclick="location.hash='#home'">← ${t('Home','الرئيسية')}</button>
+    <div class="eyebrow">${t('MS Pharma Portfolio', 'منتجات MS Pharma')}</div>
+    <h1 style="font-size:28px;margin-bottom:6px">${t('All 19 products', 'كل 19 منتجًا')}</h1>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 16px">${t('Tap a card for the full briefing: pitch, benefit, safety.', 'اضغط على البطاقة للملخص الكامل: الطرح والفائدة والسلامة.')} ${state.seenProducts.length}/19 ${t('viewed', 'مُشاهَد')}</p>
+    <div class="prods">
+      ${MSPQ.products.map(p => `
+        <button class="prod ${state.seenProducts.includes(p.id) ? 'unlocked' : ''}" onclick="location.hash='#product/${p.id}'">
+          <div class="brand">${p.brand}</div>
+          <div class="generic">${p.generic}</div>
+          <div class="class">${p.klass} · ${p.form}</div>
+        </button>
+      `).join('')}
+    </div>`;
+};
+
+window.render_product = function (id) {
+  const p = MSPQ.products.find(x => x.id === id); if (!p) { location.hash = '#products'; return; }
+  if (!state.seenProducts.includes(p.id)) {
+    state.seenProducts.push(p.id);
+    addXp(5); save();
+    if (state.seenProducts.length === 19) earn('ms19');
+  }
+  document.getElementById('v-product').innerHTML = `
+    <button class="back" onclick="location.hash='#products'">← ${t('Products', 'المنتجات')}</button>
+    <div class="eyebrow">${p.klass} · ${p.form}</div>
+    <h1 style="font-size:32px;margin-bottom:6px;color:var(--accent)">${p.brand}</h1>
+    <p style="font-family:var(--f-mono);color:var(--muted);margin:0 0 16px;font-size:14px">${p.generic}</p>
+
+    <div class="pillars">
+      <div class="pillar pz"><div class="lbl">🎯 Pitch</div><div class="content">${p.pitch}</div></div>
+      <div class="pillar pd"><div class="lbl">💡 Benefit</div><div class="content">${p.benefit}</div></div>
+      ${p.safety ? `<div class="pillar pi"><div class="lbl">⚠️ Safety</div><div class="content">${p.safety}</div></div>` : ''}
+      ${p.counseling ? `<div class="pillar pk"><div class="lbl">🗣️ Counseling</div><div class="content">${p.counseling}</div></div>` : ''}
+    </div>
+
+    <div class="section-h"><h2>${t('Detailing script (FABCE)', 'سيناريو العرض (FABCE)')}</h2></div>
+    <div class="iq">
+      <div class="ans"><b>Feature:</b> ${p.klass}, ${p.form}.<br><b>Advantage:</b> ${p.benefit}<br><b>Benefit for patient:</b> ${p.pitch.split('.').slice(0,2).join('.')}.<br><b>Close:</b> "${t('Do you see a patient this week who might suit', 'هل ترى مريضًا هذا الأسبوع قد يناسبه')} ${p.brand}?"<br><b>Evidence/Safety:</b> ${p.safety || p.counseling || '—'}</div>
+      <div style="padding-top:6px;color:var(--muted);font-size:12px">${t('This is the detailing formula Dr. Makki teaches — F · A · B · Close · Evidence.', 'هذه هي صيغة العرض التي يعلّمها د. مكي — الخاصية · الأفضلية · الفائدة · الإغلاق · الدليل.')}</div>
+    </div>`;
+};
+
+/* ===== RAPID-FIRE BANK ===== */
+window.render_rapid = function () {
+  document.getElementById('v-rapid').innerHTML = `
+    <button class="back" onclick="location.hash='#home'">← ${t('Home','الرئيسية')}</button>
+    <div class="eyebrow">${t('Rapid-fire bank', 'بنك الأسئلة السريعة')}</div>
+    <h1 style="font-size:24px;margin-bottom:6px">${t('Real interview questions', 'أسئلة من مقابلات حقيقية')}</h1>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 16px">${t('Tap to reveal the model answer', 'اضغط لكشف الإجابة النموذجية')}</p>
+    ${MSPQ.rapid.map((r, i) => `
+      <div class="rfq" onclick="this.classList.toggle('open')">
+        <div class="q">${i + 1}. ${r.q}</div>
+        <div class="a">${r.a}</div>
+      </div>
+    `).join('')}`;
+};
+
+/* ===== BRAND INDEX ===== */
+window.render_brands = function () {
+  const letters = Object.keys(MSPQ.brands);
+  document.getElementById('v-brands').innerHTML = `
+    <button class="back" onclick="location.hash='#home'">← ${t('Home','الرئيسية')}</button>
+    <div class="eyebrow">${t('Brand → Generic', 'التجاري → العلمي')}</div>
+    <h1 style="font-size:24px;margin-bottom:16px">${t('A → Z Index', 'فهرس A → Z')}</h1>
+    <div class="brand-index">
+      ${letters.map(l => `
+        <div class="letter">
+          <h4>${l}</h4>
+          ${MSPQ.brands[l].map(p => `<div><b>${p[0]}</b> — ${p[1]}</div>`).join('')}
+        </div>
+      `).join('')}
+    </div>`;
+};
+
+/* ===== BADGES ===== */
+window.render_badges = function () {
+  document.getElementById('v-badges').innerHTML = `
+    <button class="back" onclick="location.hash='#home'">← ${t('Home','الرئيسية')}</button>
+    <div class="eyebrow">${t('Achievements', 'الإنجازات')}</div>
+    <h1 style="font-size:24px;margin-bottom:6px">${state.badges.length}/${BADGES.length} ${t('badges earned', 'شارة حصلت عليها')}</h1>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 16px">${t('Keep practicing to unlock the rest.', 'استمر في التدريب لفتح الباقي.')}</p>
+    <div class="badges">
+      ${BADGES.map(b => `
+        <div class="badge ${state.badges.includes(b.id) ? 'earned' : ''}">
+          <div class="ico">${b.ico}</div>
+          <div class="ttl">${state.lang === 'ar' ? b.ar : b.en}</div>
+          <div class="dsc">${state.lang === 'ar' ? b.desc_ar : b.desc_en}</div>
+        </div>
+      `).join('')}
+    </div>`;
+};
+
+/* ===== Boot ===== */
+document.getElementById('langBtn').addEventListener('click', () => {
+  state.lang = state.lang === 'ar' ? 'en' : 'ar';
+  save();
+  applyLang(); updateBar(); route();
+});
+document.getElementById('themeBtn').addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : (state.theme === 'light' ? null : 'dark');
+  try { localStorage.setItem('mspq_theme', state.theme || ''); } catch (e) {}
+  applyTheme();
+});
+
+load();
+applyLang();
+applyTheme();
+checkStreak();
+updateBar();
+route();
+</script>
