@@ -832,6 +832,62 @@ html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { font-family: var(--
 }
 .progress-top > span { display: block; height: 100%; background: var(--accent); transition: width .3s; }
 
+/* Bottom nav (phone-first) */
+.nav-bottom {
+  position: fixed;
+  left: 0; right: 0;
+  bottom: 0;
+  background: var(--card);
+  border-top: 1px solid var(--rule);
+  z-index: 15;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  display: none;
+}
+.nav-bottom-inner {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  max-width: 500px;
+  margin: 0 auto;
+}
+.nav-item {
+  background: transparent;
+  border: 0;
+  padding: 10px 4px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--muted);
+  font: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .1s;
+}
+.nav-item .ico { font-size: 20px; line-height: 1; }
+.nav-item .lbl { font-size: 10px; font-weight: 600; font-family: var(--f-en); letter-spacing: 0.02em; }
+.nav-item.on { color: var(--accent); }
+.nav-item:active { transform: scale(0.94); }
+@media (max-width: 780px) { .nav-bottom { display: block; } .view { padding-block: 20px calc(90px + env(safe-area-inset-bottom, 0px)); } }
+
+/* Combo meter */
+.combo {
+  position: fixed;
+  top: 60px;
+  right: 16px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  z-index: 25;
+  box-shadow: 0 6px 20px -6px rgba(185,131,59,.5);
+  animation: pop .3s ease-out;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -868,7 +924,18 @@ html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3 { font-family: var(--
   <section id="v-rapid" class="view hidden"></section>
   <section id="v-brands" class="view hidden"></section>
   <section id="v-badges" class="view hidden"></section>
+  <section id="v-random" class="view hidden"></section>
 </main>
+
+<nav class="nav-bottom" id="navBottom">
+  <div class="nav-bottom-inner">
+    <a class="nav-item" href="#home" data-view="home"><span class="ico">🏠</span><span class="lbl" id="navHome">Home</span></a>
+    <a class="nav-item" href="#random" data-view="random"><span class="ico">🎯</span><span class="lbl" id="navQuiz">Quiz</span></a>
+    <a class="nav-item" href="#rapid" data-view="rapid"><span class="ico">📚</span><span class="lbl" id="navRapid">Q&amp;A</span></a>
+    <a class="nav-item" href="#products" data-view="products"><span class="ico">💎</span><span class="lbl" id="navProd">Products</span></a>
+    <a class="nav-item" href="#badges" data-view="badges"><span class="ico">🏆</span><span class="lbl" id="navBadges">Badges</span></a>
+  </div>
+</nav>
 
 <div class="toast-stack" id="toasts"></div>
 
@@ -1016,7 +1083,13 @@ MSPQ.chapters = [
       { q: 'Classic ADR of DHP calcium-channel blockers?', c: ['Ankle edema', 'Dry cough', 'Hyperkalemia', 'Constipation'], a: 0, exp: 'Pre-capillary arteriolar dilation without matching venous dilation → ↑ capillary pressure → ankle edema. Balanced by adding an ARB (why Senergy® works).' },
       { q: 'Why does Senergy® combine amlodipine with valsartan?', c: ['ARB vasodilates veins → counteracts amlodipine ankle edema + complementary MOA', 'Both drugs are diuretics', 'Valsartan increases amlodipine levels', 'Reduces potassium loss'], a: 0, exp: 'ARB venodilation balances DHP arteriolar dilation → less ankle edema. Also complementary RAS blockade + vasodilation. One pill = better adherence.' },
       { q: 'A hypertensive patient on ACEi develops persistent dry cough. Best management?', c: ['Switch to an ARB (e.g. valsartan)', 'Add antitussive', 'Add antihistamine', 'Stop the drug — no alternative'], a: 0, exp: 'Switch to ARB — it blocks AT1 directly without affecting bradykinin, so no cough. Angioedema → emergency, stop and avoid ARB too.' },
-      { q: 'Which combination is CONTRAINDICATED?', c: ['ACEi + ARB in diabetic nephropathy', 'β-blocker + ACEi', 'Thiazide + ARB', 'CCB + ARB'], a: 0, exp: 'Dual RAS blockade (ACEi + ARB) → hyperkalemia, AKI, hypotension. MS Pharma issued DHPC with SFDA Feb 2026 for Senergy® on this.' }
+      { q: 'Which combination is CONTRAINDICATED?', c: ['ACEi + ARB in diabetic nephropathy', 'β-blocker + ACEi', 'Thiazide + ARB', 'CCB + ARB'], a: 0, exp: 'Dual RAS blockade (ACEi + ARB) → hyperkalemia, AKI, hypotension. MS Pharma issued DHPC with SFDA Feb 2026 for Senergy® on this.' },
+      { q: 'Preferred antihypertensive in pregnancy?', c: ['Methyldopa, Labetalol, Nifedipine MR', 'Lisinopril', 'Valsartan', 'HCTZ'], a: 0, exp: 'ACEi/ARBs teratogenic (2nd/3rd trimester). Methyldopa, Labetalol, or Nifedipine MR are the safe choices.' },
+      { q: 'Which β-blocker is safest in HTN + pregnancy + hypertensive emergency?', c: ['Labetalol (mixed α+β, IV available)', 'Atenolol', 'Propranolol', 'Esmolol'], a: 0, exp: 'Labetalol is safe in pregnancy and comes in IV for emergencies. Carvedilol (Ravildo®) also mixed α+β but used for HFrEF.' },
+      { q: 'A gout patient needs an ARB — best choice?', c: ['Losartan (mildly uricosuric)', 'Valsartan', 'Candesartan', 'Olmesartan'], a: 0, exp: 'Losartan is mildly uricosuric, lowers uric acid slightly — perfect for HTN + gout.' },
+      { q: 'Which CCB combination is DANGEROUS?', c: ['Verapamil + β-blocker (heart block, HFrEF)', 'Amlodipine + ARB', 'Nifedipine + thiazide', 'Diltiazem + ACEi'], a: 0, exp: 'Non-DHP CCBs (Verapamil/Diltiazem) + β-blockers → additive AV node depression → heart block, bradycardia, HFrEF decompensation.' },
+      { q: 'Spironolactone key adverse effect in males?', c: ['Gynecomastia (anti-androgenic)', 'Hypokalemia', 'Hyperuricemia', 'Hepatotoxicity'], a: 0, exp: 'Spironolactone has anti-androgenic activity → gynecomastia + menstrual irregularity in females. Eplerenone = selective, less of this.' },
+      { q: 'Hypertensive crisis is defined as BP >?', c: ['>180/120 with urgent referral', '>160/100', '>140/90', '>200/130'], a: 0, exp: '>180 systolic or >120 diastolic = crisis → urgent referral (emergency if organ damage: chest pain, dyspnea, neurological signs).' }
     ]
   },
   {
@@ -1053,7 +1126,11 @@ MSPQ.chapters = [
     mcq: [
       { q: 'What is the biggest concern with simvastatin + clarithromycin?', c: ['Rhabdomyolysis via CYP3A4 inhibition', 'Hypoglycemia', 'QT prolongation', 'Renal failure'], a: 0, exp: 'Clarithromycin inhibits CYP3A4 → ↑ simvastatin levels → myopathy/rhabdomyolysis. Switch to rosuvastatin or pravastatin (not CYP3A4).' },
       { q: 'Why switch from omeprazole to pantoprazole in a patient on clopidogrel?', c: ['Omeprazole/esomeprazole are CYP2C19 inhibitors — reduce clopidogrel activation', 'Pantoprazole is cheaper', 'Omeprazole causes bleeding', 'All PPIs are the same'], a: 0, exp: 'Clopidogrel is a prodrug activated by CYP2C19. Omeprazole/esomeprazole inhibit CYP2C19 → ↓ antiplatelet effect. Pantoprazole (Ponizex®) has least CYP interaction.' },
-      { q: 'Antiplatelet dose of aspirin?', c: ['75–100 mg (81 mg) daily', '500 mg TID', '1 g daily', '300 mg every 4 h'], a: 0, exp: 'Low-dose daily = antiplatelet. ACS loading = 150–300 mg chewed. Analgesic = 300–1000 mg every 4–6 h (max 4 g).' }
+      { q: 'Antiplatelet dose of aspirin?', c: ['75–100 mg (81 mg) daily', '500 mg TID', '1 g daily', '300 mg every 4 h'], a: 0, exp: 'Low-dose daily = antiplatelet. ACS loading = 150–300 mg chewed. Analgesic = 300–1000 mg every 4–6 h (max 4 g).' },
+      { q: 'Warfarin target INR for most indications (AF, DVT)?', c: ['2–3', '1–2', '3–4', '4–5'], a: 0, exp: 'Standard target 2–3 for AF, DVT/PE, prosthetic bio-valves. Mechanical mitral valve = 2.5–3.5.' },
+      { q: 'Which statin needs no dose timing (any time of day)?', c: ['Atorvastatin or Rosuvastatin (long half-life)', 'Simvastatin', 'Pravastatin only', 'All statins at night only'], a: 0, exp: 'Atorva and Rosuva have long half-lives → any time. Simvastatin short → evening. Pravastatin either.' },
+      { q: 'Aspirin in a child with viral illness — risk?', c: ['Reye\'s syndrome (liver failure + encephalopathy)', 'Serotonin syndrome', 'QT prolongation', 'Pulmonary fibrosis'], a: 0, exp: 'Reye\'s = hepatic failure + encephalopathy in children <16 y with viral illness on aspirin. Avoid aspirin in children.' },
+      { q: 'Which anticoagulant needs regular INR monitoring?', c: ['Warfarin', 'Apixaban', 'Rivaroxaban', 'Dabigatran'], a: 0, exp: 'DOACs (Xarelto, Eliquis, Pradaxa) do not need routine monitoring. Warfarin needs INR.' }
     ]
   },
   {
@@ -1093,7 +1170,12 @@ MSPQ.chapters = [
     mcq: [
       { q: 'Which antidiabetic is BEST for an elderly type-2 patient with HTN and CKD (eGFR 25)?', c: ['Sitagliptin 25 mg (Glytix®)', 'Glibenclamide', 'Metformin', 'Pioglitazone'], a: 0, exp: 'DPP-4i weight-neutral, low hypoglycemia, dose-adjustable in CKD. Metformin CI if eGFR<30, SU dangerous hypoglycemia in elderly/renal.' },
       { q: 'Difference between DPP-4 inhibitor and GLP-1 RA?', c: ['Both act on incretin axis; DPP-4i oral, weight-neutral; GLP-1 RA mostly injectable, weight-loss, more GI effects', 'Both lower A1c equally', 'GLP-1 RA is oral only', 'DPP-4 is first-line in type 1 DM'], a: 0, exp: 'DPP-4i raises endogenous GLP-1 modestly → moderate A1c reduction, weight-neutral. GLP-1 RA gives supraphysiological levels → greater A1c drop, weight loss, cardiovascular benefit, more nausea.' },
-      { q: 'Metformin is first-line for type 2 DM because it...', c: ['Doesn\'t cause hypoglycemia alone, is weight-neutral/loss, cardiovascular-safe, cheap', 'Stimulates insulin release directly', 'Works only in type 1', 'Is injectable'], a: 0, exp: 'Reduces hepatic gluconeogenesis + improves insulin sensitivity. No β-cell stimulation → no hypoglycemia as monotherapy.' }
+      { q: 'Metformin is first-line for type 2 DM because it...', c: ['Doesn\'t cause hypoglycemia alone, is weight-neutral/loss, cardiovascular-safe, cheap', 'Stimulates insulin release directly', 'Works only in type 1', 'Is injectable'], a: 0, exp: 'Reduces hepatic gluconeogenesis + improves insulin sensitivity. No β-cell stimulation → no hypoglycemia as monotherapy.' },
+      { q: 'A peakless insulin suitable for once-daily basal dosing?', c: ['Glargine (Lantus) or Detemir', 'Aspart (NovoRapid)', 'Regular insulin', 'NPH'], a: 0, exp: 'Glargine, Detemir, Degludec = peakless → less hypoglycemia. NPH has a peak and is intermediate-acting.' },
+      { q: 'SGLT2 inhibitor key side effect?', c: ['Genital mycotic infections + UTI (glucose in urine)', 'Hyperkalemia', 'Hepatotoxicity', 'Severe hypoglycemia alone'], a: 0, exp: 'Glucosuria feeds yeast/bacteria → genital infections & UTI. Also euglycemic DKA, volume depletion.' },
+      { q: 'HbA1c diagnostic threshold for diabetes?', c: ['≥6.5%', '≥5.7%', '≥7.0%', '≥8.0%'], a: 0, exp: 'Dx: FPG ≥126, OGTT ≥200, HbA1c ≥6.5%, Random ≥200 + symptoms. Treatment target A1c <7%. Prediabetes: A1c 5.7–6.4%.' },
+      { q: 'Metformin is contraindicated when eGFR is below?', c: ['30 mL/min (risk of lactic acidosis)', '60 mL/min', '45 mL/min', '15 mL/min'], a: 0, exp: 'eGFR <30 = CI due to lactic acidosis risk. Hold before iodinated contrast too. Glytix® 25 mg if eGFR <30.' },
+      { q: 'Which diabetes drug has HF hospitalization signal (avoid in HF)?', c: ['Saxagliptin (DPP-4i) and TZDs (Pioglitazone)', 'Metformin', 'Sitagliptin', 'SGLT2i'], a: 0, exp: 'Saxagliptin ↑ HF hospitalization slightly. TZDs (Pioglitazone) cause fluid retention → CI in NYHA III–IV HF. SGLT2i actually BENEFIT HF.' }
     ]
   },
   {
@@ -1126,7 +1208,12 @@ MSPQ.chapters = [
     mcq: [
       { q: 'A smoker with GERD is on omeprazole with partial response. Best next step?', c: ['Check timing — PPI 30–60 min before meals; add lifestyle (stop smoking, elevate head, no late meals)', 'Double the dose immediately', 'Switch to antacid', 'Add NSAID'], a: 0, exp: 'Most PPI failures are timing/lifestyle. Omeprazole MUST be taken 30 min before meals to work — needs active proton pumps. Smoking relaxes LES.' },
       { q: 'Which PPI has least CYP interactions (safest in polypharmacy)?', c: ['Pantoprazole (Ponizex® IV)', 'Omeprazole', 'Esomeprazole', 'Rabeprazole'], a: 0, exp: 'Pantoprazole has minimal CYP2C19 inhibition → safe with clopidogrel, warfarin, phenytoin. Ponizex® IV is the hospital workhorse.' },
-      { q: 'Best antispasmodic for chronic IBS pain?', c: ['Mebeverine (direct smooth muscle relaxant, no anticholinergic SE)', 'Buscopan', 'Loperamide', 'Metoclopramide'], a: 0, exp: 'Mebeverine (Duspatalin/Colospa) acts directly on smooth muscle without anticholinergic side effects — suitable for chronic use. Buscopan for acute colic.' }
+      { q: 'Best antispasmodic for chronic IBS pain?', c: ['Mebeverine (direct smooth muscle relaxant, no anticholinergic SE)', 'Buscopan', 'Loperamide', 'Metoclopramide'], a: 0, exp: 'Mebeverine (Duspatalin/Colospa) acts directly on smooth muscle without anticholinergic side effects — suitable for chronic use. Buscopan for acute colic.' },
+      { q: 'A pregnant woman with nausea & vomiting — safest choice?', c: ['Meclizine + Pyridoxine (Navidoxine) or Doxylamine + B6', 'Metoclopramide IV', 'Ondansetron', 'Domperidone'], a: 0, exp: 'Meclizine + B6 (pyridoxine) = first-line for pregnancy NVP (nausea and vomiting of pregnancy). Doxylamine + B6 also safe.' },
+      { q: 'Classic triple therapy for H. pylori (clarithromycin resistance low)?', c: ['PPI BID + Amoxicillin 1 g BID + Clarithromycin 500 mg BID × 14 days', 'PPI + Metronidazole alone', 'PPI + Amoxicillin only', 'Bismuth alone'], a: 0, exp: 'Standard triple: PPI + Amoxicillin + Clarithromycin BID for 14 days. If pen allergy → PPI + Clarithromycin + Metronidazole. Confirm cure 4 wk after with urea breath or stool antigen.' },
+      { q: 'A child <12 years with diarrhea — Loperamide?', c: ['NO — contraindicated <2 y and most <12 y OTC; use ORS + Zinc', 'Yes, half adult dose', 'Only if bloody', 'Only at bedtime'], a: 0, exp: 'Loperamide CI in children <2 y and most <12 y OTC. First-line: ORS + Zinc. Antibiotic only if indicated (Azithro for traveler\'s).' },
+      { q: 'Metoclopramide key adverse effect in young patients?', c: ['Extrapyramidal symptoms (acute dystonia, tardive dyskinesia)', 'QT prolongation only', 'Constipation', 'Hypertension'], a: 0, exp: 'Metoclopramide crosses BBB → EPS, especially in children and young adults. Max 30 mg/day for max 5 days. Domperidone doesn\'t cross BBB → safer EPS-wise but has QT risk.' },
+      { q: 'What to counsel for Buscopan (hyoscine butylbromide)?', c: ['Antimuscarinic → dry mouth, blurred vision, urinary retention; avoid in angle-closure glaucoma, BPH, myasthenia', 'Can be used in IBS chronically', 'No CNS effects — safe for all', 'Reduces heartburn'], a: 0, exp: 'Buscopan = anticholinergic for acute colic/cramps. Quaternary → doesn\'t cross BBB but has peripheral anticholinergic effects.' }
     ]
   },
   {
@@ -1159,7 +1246,12 @@ MSPQ.chapters = [
     mcq: [
       { q: 'A COPD patient starting Triova® (tiotropium capsules) — key counseling point?', c: ['DO NOT swallow capsule — insert in device, pierce, inhale fast and deep', 'Swallow with water', 'Chew slowly', 'Use for acute attacks'], a: 0, exp: 'Tiotropium powder capsules go INSIDE the HandiHaler-type device. Pierce the capsule, then inhale deeply (hear rattle), hold 5–10 s. For maintenance, NOT acute attacks (use Ventolin for those).' },
       { q: 'A child with allergic rhinitis — best choice?', c: ['Desloratadine syrup (Iris®) + saline nasal irrigation', 'Diphenhydramine', 'Pseudoephedrine', 'Oral steroid'], a: 0, exp: 'Iris® = non-sedating, OTC, safe for children (age-based dosing). First-line add saline nasal spray + avoidance. Intranasal steroid (fluticasone) if moderate-severe.' },
-      { q: 'Hypertensive patient with allergic rhinitis — which combination to AVOID?', c: ['Loratadine + Pseudoephedrine (Clarinase)', 'Loratadine alone', 'Desloratadine', 'Saline nasal spray'], a: 0, exp: 'Pseudoephedrine (α-agonist) raises BP and HR. Use antihistamine alone. Loratadine itself is safe in HTN.' }
+      { q: 'Hypertensive patient with allergic rhinitis — which combination to AVOID?', c: ['Loratadine + Pseudoephedrine (Clarinase)', 'Loratadine alone', 'Desloratadine', 'Saline nasal spray'], a: 0, exp: 'Pseudoephedrine (α-agonist) raises BP and HR. Use antihistamine alone. Loratadine itself is safe in HTN.' },
+      { q: 'Maximum duration of Otrivin (xylometazoline) nasal spray?', c: ['3–5 days to prevent rebound congestion', '14 days', '1 month', 'Indefinite as needed'], a: 0, exp: 'Prolonged use → α-receptor down-regulation → rebound congestion (rhinitis medicamentosa) → patient stuck in cycle. Max 3–5 days. Kids 0.05%, avoid <2 y.' },
+      { q: 'A patient with oral candidiasis from their inhaled steroid — counseling?', c: ['Rinse mouth after each dose; use a spacer', 'Stop the steroid', 'Antifungal before inhaler', 'Use at night only'], a: 0, exp: 'Candidiasis (thrush) comes from steroid deposition in mouth → rinse after each dose. Spacer reduces oropharyngeal deposition and helps coordination.' },
+      { q: 'GINA preferred reliever for mild asthma (current)?', c: ['Low-dose ICS-Formoterol as needed (e.g. Symbicort SMART)', 'SABA alone', 'LAMA alone', 'Oral prednisolone'], a: 0, exp: 'New GINA: NEVER SABA alone for asthma. Preferred mild asthma = low-dose ICS-Formoterol PRN. SABA causes rebound bronchospasm and masks worsening disease.' },
+      { q: 'Montelukast serious warning (FDA boxed)?', c: ['Neuropsychiatric events (anxiety, depression, suicidal thoughts)', 'Hepatotoxicity only', 'Cardiac arrhythmia', 'Teratogenic'], a: 0, exp: 'FDA boxed warning 2020 — neuropsychiatric events with Montelukast (Singulair). Counsel caregivers of children.' },
+      { q: 'Theophylline is... (safety profile)?', c: ['Narrow therapeutic index (10–20 mg/L); rises with ciprofloxacin/erythromycin/cimetidine, falls with smoking', 'Safe with any dose', 'Only affects lungs', 'No interactions'], a: 0, exp: 'Narrow TI → toxicity: seizures, arrhythmias, nausea. Ciprofloxacin + Cifogru® raises it. Smoking induces CYP → lowers it.' }
     ]
   },
   {
@@ -1187,7 +1279,12 @@ MSPQ.chapters = [
     mcq: [
       { q: 'A pregnant patient in 3rd trimester with back pain — safest analgesic?', c: ['Paracetamol', 'Ibuprofen', 'Diclofenac', 'Naproxen'], a: 0, exp: 'NSAIDs contraindicated after week 20 — risk of oligohydramnios, premature ductus closure, prolonged labor. Paracetamol is the choice.' },
       { q: 'A migraine patient on propranolol asks about Orziban® (rizatriptan) — max dose?', c: ['5 mg, max 20 mg/24 h', '10 mg, max 30 mg/24 h', '20 mg at once', '10 mg every hour'], a: 0, exp: 'Propranolol raises rizatriptan levels → reduce to 5 mg per dose. Can repeat after 2 h, max 20 mg/24 h.' },
-      { q: 'How should Fosamax (alendronate) be taken?', c: ['Morning on empty stomach, full glass of plain water, sit upright 30 min, no food/calcium/other drugs for 30 min', 'With food to reduce GI upset', 'At bedtime with milk', 'Any time, with juice'], a: 0, exp: 'Very poor absorption (calcium/food reduces it) + esophagitis risk → strict protocol. Check for CI before starting (esophagitis, CrCl <35, hypocalcemia, unable to sit).' }
+      { q: 'How should Fosamax (alendronate) be taken?', c: ['Morning on empty stomach, full glass of plain water, sit upright 30 min, no food/calcium/other drugs for 30 min', 'With food to reduce GI upset', 'At bedtime with milk', 'Any time, with juice'], a: 0, exp: 'Very poor absorption (calcium/food reduces it) + esophagitis risk → strict protocol. Check for CI before starting (esophagitis, CrCl <35, hypocalcemia, unable to sit).' },
+      { q: 'Drug of choice for acute gout attack in a patient on allopurinol?', c: ['NSAID (indomethacin/naproxen) or colchicine — continue allopurinol', 'Stop allopurinol', 'Start allopurinol', 'Thiazide'], a: 0, exp: 'Don\'t STOP allopurinol if already on it. Don\'t START it during an acute attack (worsens). Acute → NSAID / colchicine / steroids. Avoid aspirin (↑ urate).' },
+      { q: 'Paracetamol overdose antidote?', c: ['N-acetylcysteine (NAC)', 'Flumazenil', 'Naloxone', 'Vitamin K'], a: 0, exp: 'Paracetamol → NAPQI metabolite → liver toxicity when glutathione depleted. NAC replenishes glutathione. Start within 8 h ideally.' },
+      { q: 'Colchicine key safe-dose regimen for acute gout?', c: ['1 mg stat, then 0.5 mg after 1 h (low-dose protocol)', '2 mg stat then 1 mg hourly', '0.5 mg weekly', '5 mg stat'], a: 0, exp: 'Low-dose protocol: 1 mg then 0.5 mg after 1 h = effective and much safer than old high-dose. Interacts with clarithromycin and other CYP3A4 inhibitors → myopathy.' },
+      { q: 'Triptan safe interval after ergotamine or another triptan?', c: ['24 hours', '2 hours', '12 hours', '6 hours'], a: 0, exp: 'Separate triptans and ergotamines by 24 h — otherwise severe vasoconstriction.' },
+      { q: 'A patient on Fosamax complains of thigh pain — concern?', c: ['Atypical femur fracture — stop drug, image, orthopedic review', 'Normal', 'Increase dose', 'Add calcium'], a: 0, exp: 'Rare but serious: atypical femoral fracture with long-term bisphosphonate. Also osteonecrosis of the jaw after dental work.' }
     ]
   },
   {
@@ -1228,7 +1325,12 @@ MSPQ.chapters = [
     mcq: [
       { q: 'A patient refuses a prescription and wants antibiotics for simple cough — what do you do?', c: ['Politely explain SFDA regulations prohibit OTC antibiotics; most respiratory infections are viral; antibiotic won\'t help and causes resistance/side effects; give saline, paracetamol, rest; refer if red flags (fever >10 days, dyspnea)', 'Give amoxicillin as a favor', 'Give placebo', 'Just refuse without explaining'], a: 0, exp: 'SFDA/MOH rules prohibit antibiotic dispensing without prescription. Educate: viral cause, 1-week rule, red flags. Same principle for all Rx medicines.' },
       { q: 'Augmentin covers all EXCEPT:', c: ['MRSA, Pseudomonas, atypicals (Mycoplasma)', 'Streptococci', 'H. influenzae', 'Anaerobes'], a: 0, exp: 'Augmentin = Amoxicillin + Clavulanate → broad G+, G-, anaerobes, MSSA. Doesn\'t cover MRSA (need vancomycin/linezolid), Pseudomonas (need Pip/Tazo, ciprofloxacin, cefepime), or atypicals (need macrolides/tetracyclines).' },
-      { q: 'A 12-year-old with uncomplicated cystitis — can you use Ciprofloxacin?', c: ['Yes, complicated UTI/pyelonephritis is an exception to the <18 y rule, but for uncomplicated use Nitrofurantoin/Fosfomycin instead', 'No, never under 18', 'Yes, as first-line always', 'Only IV'], a: 0, exp: 'FQs normally avoided <18 y (arthropathy signal). Exceptions: complicated UTI/pyelonephritis, cystic fibrosis exacerbations, inhalational anthrax. For uncomplicated cystitis in child, use amoxicillin or nitrofurantoin.' }
+      { q: 'A 12-year-old with uncomplicated cystitis — can you use Ciprofloxacin?', c: ['Yes, complicated UTI/pyelonephritis is an exception to the <18 y rule, but for uncomplicated use Nitrofurantoin/Fosfomycin instead', 'No, never under 18', 'Yes, as first-line always', 'Only IV'], a: 0, exp: 'FQs normally avoided <18 y (arthropathy signal). Exceptions: complicated UTI/pyelonephritis, cystic fibrosis exacerbations, inhalational anthrax. For uncomplicated cystitis in child, use amoxicillin or nitrofurantoin.' },
+      { q: 'Vancomycin "Red Man syndrome" — mechanism and fix?', c: ['Histamine release from fast infusion → infuse over ≥60 min', 'True IgE allergy → stop drug', 'Hepatotoxicity', 'Renal cause'], a: 0, exp: 'Not allergy — direct histamine release. Fix: infuse over ≥60 min. Also monitor trough/AUC for nephro/ototoxicity.' },
+      { q: 'Metronidazole and alcohol — warning?', c: ['Disulfiram-like reaction — avoid alcohol 48 h after (72 h for tinidazole)', 'Enhanced effect', 'No interaction', 'Causes hypoglycemia'], a: 0, exp: 'Metronidazole → disulfiram-like reaction with ethanol → flushing, nausea, headache. Avoid 48 h after last dose; tinidazole 72 h.' },
+      { q: 'First-line for Pseudomonas pneumonia?', c: ['Pip/Tazo, Cefepime, Meropenem, Ciprofloxacin (Cifogru®), or Aminoglycosides', 'Amoxicillin', 'Cephalexin', 'Vancomycin alone'], a: 0, exp: 'Pseudomonas needs antipseudomonal cover. Cifogru® IV is best FQ for it. β-lactams: Pip/Tazo, Ceftazidime, Cefepime, Meropenem.' },
+      { q: 'Cefixime is from which cephalosporin generation?', c: ['3rd generation (oral, G-), Ex: Suprax, Betixim', '1st generation', '2nd generation', '4th generation'], a: 0, exp: 'Cefixime (Suprax/Winex/Magnacef/Betixim) = 3rd-gen oral. Good G- (E. coli, H. flu, Moraxella). Doesn\'t cover Pseudomonas. 400 mg OD or 200 mg BID.' },
+      { q: 'Cross-reactivity between penicillin and cephalosporin allergy is approximately?', c: ['1–2% (safe to use cephalosporin with caution if rash only; avoid if anaphylaxis)', '50%', '25%', '0%'], a: 0, exp: 'Historical 10% figure is outdated — current ~1–2%. True penicillin anaphylaxis → avoid cephalosporins to be safe; aztreonam is safe alternative.' }
     ]
   },
   {
@@ -1248,7 +1350,11 @@ MSPQ.chapters = [
         counseling: 'Acyclovir cream 5×/day at first tingle. Oseltamivir start within 48 h of symptoms.' }
     ],
     mcq: [
-      { q: 'A neutropenic ICU patient has candidemia resistant to fluconazole — best choice?', c: ['Caspofungin (Cangin®) 70 mg loading then 50 mg/day', 'Higher-dose fluconazole', 'Amphotericin B', 'Nystatin'], a: 0, exp: 'Echinocandins = first-line for candidemia/invasive candidiasis and work against fluconazole-resistant species (C. glabrata, C. krusei). Low renal toxicity vs amphotericin.' }
+      { q: 'A neutropenic ICU patient has candidemia resistant to fluconazole — best choice?', c: ['Caspofungin (Cangin®) 70 mg loading then 50 mg/day', 'Higher-dose fluconazole', 'Amphotericin B', 'Nystatin'], a: 0, exp: 'Echinocandins = first-line for candidemia/invasive candidiasis and work against fluconazole-resistant species (C. glabrata, C. krusei). Low renal toxicity vs amphotericin.' },
+      { q: 'A child with diaper rash + Candida — best approach?', c: ['Barrier cream (zinc oxide) + antifungal cream (Clotrimazole/Miconazole/Nystatin) × 1 week', 'Oral fluconazole for 2 weeks', 'Strong topical steroid alone', 'Acyclovir'], a: 0, exp: 'Diaper candidiasis = red patches + satellite lesions. Barrier (zinc) + topical antifungal max 1 week. Only steroid-antibiotic-antifungal combo (Kenacomb) in severe inflammation — care, steroid absorbs under diaper.' },
+      { q: 'Oseltamivir (Tamiflu) must be started within?', c: ['48 hours of symptom onset', '24 hours only', '7 days', '1 week'], a: 0, exp: 'Neuraminidase inhibitor — most effective within 48 h of flu symptoms. Also for high-risk contacts post-exposure.' },
+      { q: 'Acyclovir counseling for cold sores?', c: ['Apply cream 5×/day starting at first tingle; IV form needs hydration (crystalluria)', 'Once daily at bedtime', 'With antibiotic only', 'After the sore ruptures'], a: 0, exp: 'Activated by viral thymidine kinase → selective. Start at prodrome (tingling). IV → hydrate well to prevent crystalluria.' },
+      { q: 'Pinworm treatment for a child + family?', c: ['Mebendazole/Albendazole single dose, repeat in 2 weeks; TREAT WHOLE FAMILY; wash bedding', 'Single dose, only the patient', 'Long course of azithromycin', 'Topical only'], a: 0, exp: 'Pinworms spread easily — treat whole household, repeat after 2 weeks (cycle), hygiene, wash linens.' }
     ]
   },
   {
@@ -1284,7 +1390,12 @@ MSPQ.chapters = [
     mcq: [
       { q: 'Why is Antagra®/Kepam® (levetiracetam) popular in hospital use?', c: ['Broad spectrum, almost no drug interactions, IV:oral 1:1 same dose, usually no TDM, relatively safe in pregnancy', 'Only works in focal seizures', 'Cheapest AED', 'Needs no renal adjustment'], a: 0, exp: 'Not metabolized by CYP → minimal interactions. IV form (Kepam®) at same dose as oral. Does need renal adjustment but no TDM needed usually.' },
       { q: 'Ralzyo® (rasagiline) warning for a patient on ciprofloxacin?', c: ['Reduce rasagiline to 0.5 mg (ciprofloxacin inhibits CYP1A2 → ↑ rasagiline levels)', 'No interaction', 'Stop ciprofloxacin', 'Double rasagiline'], a: 0, exp: 'Ciprofloxacin inhibits CYP1A2 → reduce rasagiline to 0.5 mg. Also avoid other MAOIs, pethidine, sympathomimetics, dextromethorphan. Caution with SSRI/SNRI/TCA (serotonin syndrome).' },
-      { q: 'A pediatrician asks: Axepta® (atomoxetine) vs methylphenidate?', c: ['Axepta® non-stimulant, not scheduled, no abuse risk, 24-h coverage, helps anxiety/tics; but full effect needs weeks and less potent', 'Axepta® is stronger', 'Methylphenidate is non-stimulant', 'Both are the same class'], a: 0, exp: 'Axepta® is NRI, non-stimulant → no abuse potential, suitable for patients with tics/anxiety/substance abuse history. Full effect takes weeks vs immediate stimulant effect.' }
+      { q: 'A pediatrician asks: Axepta® (atomoxetine) vs methylphenidate?', c: ['Axepta® non-stimulant, not scheduled, no abuse risk, 24-h coverage, helps anxiety/tics; but full effect needs weeks and less potent', 'Axepta® is stronger', 'Methylphenidate is non-stimulant', 'Both are the same class'], a: 0, exp: 'Axepta® is NRI, non-stimulant → no abuse potential, suitable for patients with tics/anxiety/substance abuse history. Full effect takes weeks vs immediate stimulant effect.' },
+      { q: 'A patient on an SSRI needs a migraine triptan — risk?', c: ['Serotonin syndrome (rare at usual doses but monitor; counsel on signs)', 'None', 'Hyperkalemia', 'QT prolongation only'], a: 0, exp: 'Theoretical serotonin syndrome risk — usually manageable at normal triptan doses with monitoring. Pethidine + MAOI is the classic forbidden combo.' },
+      { q: 'A patient starts Seizet® (lamotrigine) — most important counseling?', c: ['Report any skin rash in the first 8 weeks — risk of SJS; slow titration is essential', 'Take with food only', 'Avoid water', 'Double dose if missed'], a: 0, exp: 'Lamotrigine rash → can progress to SJS/TEN. Risk much higher with fast titration or with valproate (inhibits its metabolism). STOP and call doctor on any rash in first 8 weeks.' },
+      { q: 'Valproate in pregnancy?', c: ['Avoid — most teratogenic AED (neural tube defects), pregnancy prevention programme required', 'Safe at low dose', 'First-line in pregnancy', 'No restrictions'], a: 0, exp: 'Valproate → highest NTD risk among AEDs + developmental delays. Avoid in women of childbearing potential. Alternatives: Lamotrigine (Seizet®), Levetiracetam (Antagra®).' },
+      { q: 'SSRI that most commonly causes discontinuation syndrome?', c: ['Paroxetine (short half-life + strong SERT binding)', 'Fluoxetine', 'Sertraline', 'Escitalopram'], a: 0, exp: 'Paroxetine → shortest half-life among SSRIs → dizziness, flu-like, electric shocks on sudden stop. Fluoxetine\'s long half-life self-tapers.' },
+      { q: 'Flumazenil is the antidote for?', c: ['Benzodiazepine overdose (Modzal®, Diazepam, etc.)', 'Opioid overdose', 'Paracetamol overdose', 'TCA overdose'], a: 0, exp: 'Flumazenil = BZD antagonist. Opioids → Naloxone. Paracetamol → NAC. TCA → Sodium bicarbonate.' }
     ]
   },
   {
@@ -1297,7 +1408,9 @@ MSPQ.chapters = [
         counseling: 'Betamethasone/Dexamethasone: take WITH food in the morning.' }
     ],
     mcq: [
-      { q: 'A patient on long-term oral prednisolone wants to stop — what do you advise?', c: ['Taper gradually (do NOT stop abruptly if >3 weeks — adrenal suppression)', 'Stop immediately', 'Halve the dose today', 'Switch to inhaled'], a: 0, exp: 'HPA axis suppression → adrenal crisis if stopped suddenly. Taper 10% weekly or per physician. Educate on sick-day rules.' }
+      { q: 'A patient on long-term oral prednisolone wants to stop — what do you advise?', c: ['Taper gradually (do NOT stop abruptly if >3 weeks — adrenal suppression)', 'Stop immediately', 'Halve the dose today', 'Switch to inhaled'], a: 0, exp: 'HPA axis suppression → adrenal crisis if stopped suddenly. Taper 10% weekly or per physician. Educate on sick-day rules.' },
+      { q: 'Which topical steroid potency is appropriate for FACE/flexures/infants?', c: ['Mild (Hydrocortisone 0.5–2.5%) — short courses only', 'Very potent (Clobetasol/Dermovate)', 'Potent (Betnovate)', 'Any strength is fine'], a: 0, exp: 'Thin skin on face/flexures/infants → use mildest effective strength. Potent/very-potent → skin atrophy, telangiectasia, perioral dermatitis.' },
+      { q: 'Dexamethasone/Betamethasone duration of action?', c: ['Long (36–72 h)', 'Short (<12 h)', 'Intermediate (12–36 h)', 'Ultra-short (<4 h)'], a: 0, exp: 'Long-acting steroids = Dexa, Beta. Intermediate = Prednisolone. Short = Hydrocortisone. Topical ladder: Clobetasol very potent → Betnovate potent → Locoid etc moderate → Hydrocortisone mild.' }
     ]
   },
   {
@@ -1554,6 +1667,13 @@ function updateBar() {
   document.getElementById('streakChip').innerHTML = '🔥 <b>' + state.streak + '</b>';
   document.getElementById('langBtn').textContent = state.lang === 'ar' ? 'EN' : 'ع';
   document.getElementById('brandTxt').textContent = state.lang === 'ar' ? 'رحلة MS Pharma' : 'MS Pharma Quest';
+  // bottom nav labels
+  const nh = document.getElementById('navHome'), nq = document.getElementById('navQuiz'), nr = document.getElementById('navRapid'), np = document.getElementById('navProd'), nb = document.getElementById('navBadges');
+  if (nh) nh.textContent = state.lang === 'ar' ? 'الرئيسية' : 'Home';
+  if (nq) nq.textContent = state.lang === 'ar' ? 'اختبار' : 'Quiz';
+  if (nr) nr.textContent = state.lang === 'ar' ? 'أسئلة' : 'Q&A';
+  if (np) np.textContent = state.lang === 'ar' ? 'منتجات' : 'Products';
+  if (nb) nb.textContent = state.lang === 'ar' ? 'شارات' : 'Badges';
 }
 
 function applyLang() {
@@ -1566,12 +1686,16 @@ function applyTheme() {
 }
 
 /* ===== Router ===== */
-const VIEWS = ['home', 'chapters', 'chapter', 'flash', 'quiz', 'match', 'speed', 'interview', 'products', 'product', 'rapid', 'brands', 'badges'];
+const VIEWS = ['home', 'chapters', 'chapter', 'flash', 'quiz', 'match', 'speed', 'interview', 'products', 'product', 'rapid', 'brands', 'badges', 'random'];
 function show(view, arg) {
   VIEWS.forEach(v => document.getElementById('v-' + v).classList.toggle('hidden', v !== view));
   window.scrollTo(0, 0);
   const fn = window['render_' + view];
   if (fn) fn(arg);
+  // update bottom nav state
+  const navMap = { home: 'home', random: 'random', quiz: 'random', chapters: 'random', chapter: 'random', flash: 'random', speed: 'random', match: 'random', rapid: 'rapid', interview: 'rapid', products: 'products', product: 'products', brands: 'products', badges: 'badges' };
+  const target = navMap[view] || 'home';
+  document.querySelectorAll('.nav-item').forEach(a => a.classList.toggle('on', a.dataset.view === target));
 }
 function route() {
   const h = (location.hash || '#home').replace('#', '');
@@ -1609,6 +1733,7 @@ window.render_home = function () {
       <span class="sub">${t('Pick one to start', 'اختر واحدًا للبدء')}</span>
     </div>
     <div class="modes">
+      ${modeCard('random', '🎲', t('Daily Mix', 'خلطة اليوم'), t('10 random MCQs from all chapters — combo bonus XP', '10 أسئلة من كل الفصول — نقاط إضافية للسلسلة'))}
       ${modeCard('flash', '🎴', t('Flashcards', 'بطاقات'), t('Spaced repetition — learn MOA, AEs, CIs', 'مراجعة ذكية — آلية العمل والأعراض وموانع الاستعمال'))}
       ${modeCard('quiz', '🎯', t('Boss Quiz', 'اختبار الزعيم'), t('MCQ with 3 lives per chapter', 'أسئلة اختيارية مع 3 أرواح لكل فصل'))}
       ${modeCard('match', '🧩', t('Brand ↔ Generic', 'تجاري ↔ علمي'), t('Memory match the brand with its generic', 'طابق التجاري مع العلمي'))}
@@ -1616,7 +1741,6 @@ window.render_home = function () {
       ${modeCard('interview', '🎤', t('Interview Sim', 'محاكاة المقابلة'), t('Expected questions with model answers', 'أسئلة متوقعة مع إجابات نموذجية'))}
       ${modeCard('products', '💎', t('Products Vault', 'خزانة المنتجات'), t('All 19 MS Pharma products, detailed', 'كل 19 منتجًا من MS Pharma بالتفصيل'))}
       ${modeCard('rapid', '📚', t('Rapid-Fire Bank', 'بنك الأسئلة السريعة'), t('30+ real interview questions', 'أكثر من 30 سؤالًا من مقابلات حقيقية'))}
-      ${modeCard('badges', '🏆', t('Achievements', 'الإنجازات'), t('Badges you\'ve earned so far', 'الشارات التي حصلت عليها'))}
     </div>
 
     <div class="section-h">
@@ -2154,6 +2278,79 @@ window.render_brands = function () {
       `).join('')}
     </div>`;
 };
+
+/* ===== RANDOM MIX QUIZ (pulls from all chapters) ===== */
+let mixState = null;
+window.render_random = function () {
+  const pool = [];
+  MSPQ.chapters.forEach(c => (c.mcq || []).forEach(q => pool.push({ ...q, chapId: c.id, chapTitle: tObj(c, 'title'), ico: c.ico })));
+  const picks = pool.sort(() => Math.random() - 0.5).slice(0, 10);
+  mixState = { qs: picks, idx: 0, correct: 0, combo: 0, maxCombo: 0 };
+  drawMix();
+};
+function drawMix() {
+  const { qs, idx, correct, combo } = mixState;
+  if (idx >= qs.length) {
+    const pct = Math.round(correct / qs.length * 100);
+    if (pct === 100) earn('precision');
+    document.getElementById('v-random').innerHTML = `
+      <button class="back" onclick="location.hash='#home'">← ${t('Home','الرئيسية')}</button>
+      <div class="end">
+        <div class="big">${pct === 100 ? '🏆' : pct >= 70 ? '🎯' : '📘'}</div>
+        <h2>${t('Mix complete!', 'اكتمل التحدي!')}</h2>
+        <p>${t('Score', 'النتيجة')}: <b>${correct}/${qs.length}</b> (${pct}%)</p>
+        <p>${t('Max combo', 'أعلى سلسلة')}: <b>${mixState.maxCombo}×</b></p>
+        <div class="cta">
+          <button class="btn" onclick="render_random()">${t('New mix', 'خلطة جديدة')}</button>
+          <button class="btn ghost" onclick="location.hash='#home'">${t('Home', 'الرئيسية')}</button>
+        </div>
+      </div>`;
+    return;
+  }
+  const q = qs[idx];
+  const pct = Math.round(idx / qs.length * 100);
+  document.getElementById('v-random').innerHTML = `
+    <button class="back" onclick="location.hash='#home'">← ${t('Home','الرئيسية')}</button>
+    <div class="progress-top"><span style="width:${pct}%"></span></div>
+    <div class="quiz-wrap">
+      <div class="quiz-top">
+        <span>🎯 ${t('Mix', 'خلطة')} · ${idx + 1} / ${qs.length}</span>
+        <span class="chip">✓ <b>${correct}</b></span>
+      </div>
+      <div class="question">
+        <div class="q-sub">${q.ico} ${q.chapTitle}</div>
+        <div class="q-text">${q.q}</div>
+      </div>
+      <div class="choices" id="mchoices">
+        ${q.c.map((c, i) => `<button class="choice" onclick="answerMix(${i})">${c}</button>`).join('')}
+      </div>
+      <div class="explain hidden" id="mexplain"></div>
+      <button class="next-btn hidden" id="mnextBtn" onclick="nextMix()">${t('Next →', 'التالي ←')}</button>
+    </div>
+    ${combo >= 3 ? `<div class="combo">${combo}× ${t('COMBO', 'سلسلة')}</div>` : ''}`;
+}
+window.answerMix = function (i) {
+  const q = mixState.qs[mixState.idx];
+  document.querySelectorAll('#mchoices .choice').forEach((b, bi) => {
+    b.disabled = true;
+    if (bi === q.a) b.classList.add('correct');
+    else if (bi === i) b.classList.add('wrong');
+  });
+  const exp = document.getElementById('mexplain');
+  exp.innerHTML = '<b>' + (i === q.a ? '✓ ' + t('Correct!', 'صحيح!') : '✗ ' + t('Nope.', 'خطأ.')) + '</b><br>' + q.exp;
+  exp.classList.remove('hidden');
+  document.getElementById('mnextBtn').classList.remove('hidden');
+  if (i === q.a) {
+    mixState.correct += 1;
+    mixState.combo += 1;
+    mixState.maxCombo = Math.max(mixState.maxCombo, mixState.combo);
+    const bonus = Math.min(mixState.combo * 2, 20);
+    addXp(10 + bonus);
+  } else {
+    mixState.combo = 0;
+  }
+};
+window.nextMix = function () { mixState.idx += 1; drawMix(); };
 
 /* ===== BADGES ===== */
 window.render_badges = function () {
